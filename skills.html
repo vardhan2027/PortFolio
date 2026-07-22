@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills — Harsha Vardhan R</title>
+<meta name="description" content="Interactive skills knowledge graph of Harsha Vardhan R — Electronics Engineer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ── Graph section override ─────────────────────────────────── */
+  #skills {
+    padding: 16px 32px 80px;
+  }
+
+  .graph-shell {
+    position: relative;
+    width: 100%;
+    border: 1px solid #1d2f22;
+    border-radius: 14px;
+    background: rgba(11, 17, 10, 0.75);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+  }
+
+  #kg {
+    display: block;
+    width: 100%;
+  }
+
+  /* hint bar */
+  .graph-hint {
+    position: absolute;
+    bottom: 52px; left: 0; right: 0;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.70rem;
+    color: rgba(124, 143, 128, 0.55);
+    letter-spacing: 0.08em;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .graph-hint.hidden { opacity: 0; }
+
+  /* legend */
+  .graph-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 26px;
+    flex-wrap: wrap;
+    padding: 12px 24px;
+    border-top: 1px solid #192419;
+  }
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.70rem;
+    color: #7C8F80;
+    letter-spacing: 0.03em;
+  }
+  .leg-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── Pulse rings on center node ─────────────────────────────── */
+  .pulse-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .pr-0 { animation: pulse-out 3s ease-out infinite; }
+  .pr-1 { animation: pulse-out 3s ease-out 1s infinite; }
+  .pr-2 { animation: pulse-out 3s ease-out 2s infinite; }
+
+  @keyframes pulse-out {
+    0%   { transform: scale(0.82); opacity: 0.20; }
+    55%  { opacity: 0.06; }
+    100% { transform: scale(1.30); opacity: 0; }
+  }
+
+  /* ── Rotating dashed ring on domain nodes ───────────────────── */
+  .d-ring { animation: spin-dash 7s linear infinite; }
+  @keyframes spin-dash { to { stroke-dashoffset: -280; } }
+
+  /* ── Center node badge glow ─────────────────────────────────── */
+  .center-badge {
+    animation: badge-breathe 3.5s ease-in-out infinite;
+  }
+  @keyframes badge-breathe {
+    0%, 100% { opacity: 0.15; }
+    50%       { opacity: 0.32; }
+  }
+
+  /* ── Responsive tweak ───────────────────────────────────────── */
+  @media (max-width: 600px) {
+    #skills { padding: 12px 14px 60px; }
+    .graph-legend { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="board-bg"></div>
+
+<nav class="sitenav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">Harsha Vardhan R</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="education.html">Education</a>
+      <a href="skills.html" class="active">Skills</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <h1>Skills</h1>
+</header>
+
+<section id="skills">
+  <div class="graph-shell">
+    <svg id="kg" role="img" aria-label="Interactive skills knowledge graph"></svg>
+    <div class="graph-hint" id="graph-hint">// hover a domain node to explore its skills</div>
+    <div class="graph-legend">
+      <div class="leg-item"><span class="leg-dot" style="background:#3FBF6B"></span>Software Dev</div>
+      <div class="leg-item"><span class="leg-dot" style="background:#C8875A"></span>Embedded Systems</div>
+      <div class="leg-item"><span class="leg-dot" style="background:#5B9BD5"></span>Tools</div>
+      <div class="leg-item"><span class="leg-dot" style="background:#9B6DD6"></span>Soft Skills</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Designed &amp; built by <span>Harsha Vardhan R</span> — Chennai, Tamil Nadu
+</footer>
+
+<!-- D3.js v7 -->
+<script src="https://d3js.org/d3.v7.min.js"></script>
+
+<script>
+(function () {
+'use strict';
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DATA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const DOMAINS = [
+  {
+    id: 'software', color: '#3FBF6B', angle: -90,
+    lines: ['Software', 'Dev'],
+    skills: ['C', 'C++', 'Python', 'Java', 'SQL']
+  },
+  {
+    id: 'embedded', color: '#C8875A', angle: 0,
+    lines: ['Embedded', 'Systems'],
+    skills: ['Microcontrollers', 'Firmware Dev', 'PCB Design', 'STM32']
+  },
+  {
+    id: 'tools', color: '#5B9BD5', angle: 90,
+    lines: ['Tools'],
+    skills: ['MATLAB / Simulink', 'Altair Embed', 'EasyEDA', 'Linux', 'GitHub', 'VS Code']
+  },
+  {
+    id: 'soft', color: '#9B6DD6', angle: 180,
+    lines: ['Soft', 'Skills'],
+    skills: ['Problem Solving', 'Adaptability', 'Time Mgmt', 'Communication', 'Quick Learner']
+  }
+];
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HELPERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const toRad = d => d * Math.PI / 180;
+
+function lighten(hex, amt) {
+  const p = (s, o) => Math.min(255, parseInt(hex.slice(o, o+2), 16) + amt);
+  return `rgb(${p(hex,1)},${p(hex,3)},${p(hex,5)})`;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   LAYOUT VARIABLES  (recalculated on resize)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+let W, H, CX, CY;
+let DR,   // domain radius  (center → domain node)
+    SR,   // skill radius   (domain → skill node)
+    CR,   // center node radius
+    NR;   // domain node radius
+
+const shell    = document.querySelector('.graph-shell');
+const hintEl   = document.getElementById('graph-hint');
+let   svg, activeId = null, collapseTimer = null;
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   POSITION CALCULATORS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function dPos(angle) {
+  return { x: CX + DR * Math.cos(toRad(angle)), y: CY + DR * Math.sin(toRad(angle)) };
+}
+
+function skillPositions(domain) {
+  const dp = dPos(domain.angle);
+  const n  = domain.skills.length;
+  const spread = Math.min(88, 19 * n); // degrees total spread
+  return domain.skills.map((label, i) => {
+    const a   = n > 1 ? domain.angle - spread/2 + (i/(n-1)) * spread : domain.angle;
+    const ang = toRad(a);
+    return { x: dp.x + SR * Math.cos(ang), y: dp.y + SR * Math.sin(ang), label };
+  });
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   INIT / RESIZE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function init() {
+  W  = shell.clientWidth;
+  H  = Math.max(480, Math.min(640, window.innerHeight - 270));
+  CX = W / 2;
+  CY = H / 2;
+
+  const dim = Math.min(W, H);
+  DR  = Math.min(200, dim * 0.30);
+  SR  = Math.min(155, dim * 0.23);
+  CR  = Math.min(50,  dim * 0.074);
+  NR  = Math.min(40,  dim * 0.058);
+
+  activeId = null;
+  clearTimeout(collapseTimer);
+
+  d3.select('#kg').selectAll('*').remove();
+  svg = d3.select('#kg').attr('width', W).attr('height', H);
+
+  buildDefs();
+  buildGraph();
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SVG DEFS  (filters, gradients)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function buildDefs() {
+  const defs = svg.append('defs');
+
+  /* Soft glow filter */
+  const gf = defs.append('filter').attr('id','glow')
+    .attr('x','-55%').attr('y','-55%').attr('width','210%').attr('height','210%');
+  gf.append('feGaussianBlur').attr('stdDeviation', 6).attr('result','blur');
+  const mg = gf.append('feMerge');
+  mg.append('feMergeNode').attr('in','blur');
+  mg.append('feMergeNode').attr('in','SourceGraphic');
+
+  /* Strong glow */
+  const sg = defs.append('filter').attr('id','glow-lg')
+    .attr('x','-80%').attr('y','-80%').attr('width','260%').attr('height','260%');
+  sg.append('feGaussianBlur').attr('stdDeviation', 10).attr('result','blur');
+  const ms = sg.append('feMerge');
+  ms.append('feMergeNode').attr('in','blur');
+  ms.append('feMergeNode').attr('in','SourceGraphic');
+
+  /* Center node radial gradient */
+  const cg = defs.append('radialGradient').attr('id','grad-center')
+    .attr('cx','32%').attr('cy','32%');
+  cg.append('stop').attr('offset','0%').attr('stop-color','#A8FFD0');
+  cg.append('stop').attr('offset','65%').attr('stop-color','#3FBF6B');
+  cg.append('stop').attr('offset','100%').attr('stop-color','#175C30');
+
+  /* Per-domain radial gradients */
+  DOMAINS.forEach(d => {
+    const g = defs.append('radialGradient').attr('id',`grad-${d.id}`)
+      .attr('cx','32%').attr('cy','32%');
+    g.append('stop').attr('offset','0%').attr('stop-color', lighten(d.color, 55));
+    g.append('stop').attr('offset','100%').attr('stop-color', d.color);
+  });
+
+  /* Skill pill drop shadow */
+  const sf = defs.append('filter').attr('id','pill-shadow')
+    .attr('x','-20%').attr('y','-40%').attr('width','140%').attr('height','180%');
+  sf.append('feDropShadow').attr('dx',0).attr('dy',2).attr('stdDeviation',3)
+    .attr('flood-color','#000').attr('flood-opacity',0.5);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BUILD STATIC GRAPH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function buildGraph() {
+  /* Layer order — back to front */
+  svg.append('g').attr('class','lyr-bl');   // base links
+  svg.append('g').attr('class','lyr-sl');   // skill links
+  svg.append('g').attr('class','lyr-dn');   // domain nodes
+  svg.append('g').attr('class','lyr-sn');   // skill nodes
+  svg.append('g').attr('class','lyr-cn');   // center node (always on top)
+
+  /* ── Base links (center → domain) ───────────────────────── */
+  DOMAINS.forEach(d => {
+    const p = dPos(d.angle);
+    /* Glow duplicate */
+    svg.select('.lyr-bl').append('line')
+      .attr('class', `bl-glow bl-glow-${d.id}`)
+      .attr('x1',CX).attr('y1',CY).attr('x2',p.x).attr('y2',p.y)
+      .attr('stroke', d.color).attr('stroke-width', 4)
+      .attr('stroke-opacity', 0.06)
+      .attr('stroke-linecap','round');
+    /* Main dashed line */
+    svg.select('.lyr-bl').append('line')
+      .attr('class', `bl bl-${d.id}`)
+      .attr('x1',CX).attr('y1',CY).attr('x2',p.x).attr('y2',p.y)
+      .attr('stroke', d.color).attr('stroke-width', 1.4)
+      .attr('stroke-opacity', 0.20)
+      .attr('stroke-dasharray','7,5')
+      .attr('stroke-linecap','round');
+  });
+
+  /* ── Domain nodes ────────────────────────────────────────── */
+  DOMAINS.forEach(d => {
+    const p = dPos(d.angle);
+    const g = svg.select('.lyr-dn').append('g')
+      .attr('class', `dn dn-${d.id}`)
+      .attr('transform', `translate(${p.x},${p.y})`)
+      .style('cursor','pointer')
+      .on('mouseenter', () => onEnter(d))
+      .on('mouseleave', scheduleCollapse)
+      .on('click', (ev) => { ev.stopPropagation(); onEnter(d); });
+
+    /* Outer animated ring */
+    g.append('circle')
+      .attr('class','d-ring')
+      .attr('r', NR + 14)
+      .attr('fill','none')
+      .attr('stroke', d.color)
+      .attr('stroke-width', 1)
+      .attr('stroke-opacity', 0.18)
+      .attr('stroke-dasharray','5,8');
+
+    /* Mid glow ring */
+    g.append('circle')
+      .attr('class','d-glow')
+      .attr('r', NR + 4)
+      .attr('fill', d.color)
+      .attr('opacity', 0.10)
+      .attr('filter','url(#glow)');
+
+    /* Main circle */
+    g.append('circle')
+      .attr('class','d-main')
+      .attr('r', NR)
+      .attr('fill','#0C1410')
+      .attr('stroke', d.color)
+      .attr('stroke-width', 2);
+
+    /* Inner accent dot */
+    g.append('circle')
+      .attr('r', 5)
+      .attr('fill', d.color)
+      .attr('opacity', 0.55);
+
+    /* Label text — multi-line */
+    const fs = Math.max(9.5, NR * 0.27);
+    d.lines.forEach((line, li) => {
+      const offset = d.lines.length > 1 ? (li - (d.lines.length - 1) / 2) * (fs + 3) : 0;
+      g.append('text')
+        .attr('text-anchor','middle')
+        .attr('y', offset).attr('dy','0.35em')
+        .attr('fill', d.color)
+        .attr('font-family',"'Space Grotesk', sans-serif")
+        .attr('font-weight','700')
+        .attr('font-size', fs + 'px')
+        .attr('pointer-events','none')
+        .text(line);
+    });
+  });
+
+  /* ── Center node ─────────────────────────────────────────── */
+  const cg = svg.select('.lyr-cn').append('g')
+    .attr('transform', `translate(${CX},${CY})`);
+
+  /* Pulse rings */
+  [0,1,2].forEach(i => {
+    cg.append('circle')
+      .attr('class', `pulse-ring pr-${i}`)
+      .attr('r', CR + 16 + i * 13)
+      .attr('fill','none')
+      .attr('stroke','#3FBF6B')
+      .attr('stroke-width', 1.5);
+  });
+
+  /* Outer ambient glow */
+  cg.append('circle')
+    .attr('class','center-badge')
+    .attr('r', CR + 8)
+    .attr('fill','#3FBF6B')
+    .attr('opacity', 0.15)
+    .attr('filter','url(#glow-lg)');
+
+  /* Main filled circle */
+  cg.append('circle')
+    .attr('r', CR)
+    .attr('fill','url(#grad-center)')
+    .attr('filter','url(#glow)');
+
+  /* Label */
+  cg.append('text')
+    .attr('text-anchor','middle')
+    .attr('dy','0.35em')
+    .attr('fill','#021209')
+    .attr('font-family',"'Space Grotesk', sans-serif")
+    .attr('font-weight','700')
+    .attr('font-size', Math.max(11, CR * 0.28) + 'px')
+    .attr('letter-spacing','0.07em')
+    .text('SKILLS');
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   EXPAND DOMAIN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function onEnter(domain) {
+  clearTimeout(collapseTimer);
+  if (activeId === domain.id) return;
+
+  /* If switching domains, clear old sub-skill nodes immediately */
+  if (activeId && activeId !== domain.id) clearSkills(true);
+
+  activeId = domain.id;
+  hintEl.classList.add('hidden');
+
+  /* ── Dim non-active domains ── */
+  DOMAINS.forEach(d => {
+    const active = d.id === domain.id;
+    svg.select(`.dn-${d.id}`)
+      .transition('dim').duration(260)
+      .style('opacity', active ? 1 : 0.18);
+    svg.select(`.bl-${d.id}`)
+      .transition('dim').duration(260)
+      .attr('stroke-opacity', active ? 0.55 : 0.04);
+    svg.select(`.bl-glow-${d.id}`)
+      .transition('dim').duration(260)
+      .attr('stroke-opacity', active ? 0.14 : 0.01);
+  });
+
+  /* ── Scale up active domain ── */
+  svg.select(`.dn-${domain.id} .d-main`)
+    .transition().duration(220)
+    .attr('r', NR + 6).attr('stroke-width', 3);
+  svg.select(`.dn-${domain.id} .d-glow`)
+    .transition().duration(220)
+    .attr('r', NR + 6).attr('opacity', 0.26);
+
+  const dp  = dPos(domain.angle);
+  const pts = skillPositions(domain);
+  const CW  = 6.4, PH = 27;
+
+  /* ── Draw skill links ── */
+  pts.forEach((pt, i) => {
+    /* Glow behind link */
+    svg.select('.lyr-sl').append('line')
+      .attr('class', `sl sl-glow sl-glow-${domain.id}`)
+      .attr('x1', dp.x).attr('y1', dp.y)
+      .attr('x2', dp.x).attr('y2', dp.y)
+      .attr('stroke', domain.color).attr('stroke-width', 5)
+      .attr('stroke-opacity', 0).attr('stroke-linecap','round')
+      .transition().delay(i * 38).duration(320)
+      .attr('x2', pt.x).attr('y2', pt.y)
+      .attr('stroke-opacity', 0.10);
+
+    /* Main dashed link */
+    svg.select('.lyr-sl').append('line')
+      .attr('class', `sl sl-main sl-${domain.id}`)
+      .attr('x1', dp.x).attr('y1', dp.y)
+      .attr('x2', dp.x).attr('y2', dp.y)
+      .attr('stroke', domain.color).attr('stroke-width', 1.3)
+      .attr('stroke-opacity', 0).attr('stroke-dasharray','5,3')
+      .attr('stroke-linecap','round')
+      .transition().delay(i * 38).duration(340)
+      .attr('x2', pt.x).attr('y2', pt.y)
+      .attr('stroke-opacity', 0.50);
+  });
+
+  /* ── Draw skill nodes (pill-shaped) ── */
+  pts.forEach((pt, i) => {
+    const PW = Math.max(68, pt.label.length * CW + 26);
+
+    const sn = svg.select('.lyr-sn').append('g')
+      .attr('class', `sn sn-${domain.id}`)
+      .attr('transform', `translate(${dp.x},${dp.y})`)
+      .style('opacity', 0)
+      .on('mouseenter', () => clearTimeout(collapseTimer))
+      .on('mouseleave', scheduleCollapse);
+
+    /* Glow halo behind pill */
+    sn.append('rect')
+      .attr('x', -PW/2 - 5).attr('y', -PH/2 - 5)
+      .attr('width', PW + 10).attr('height', PH + 10)
+      .attr('rx', 10)
+      .attr('fill', domain.color)
+      .attr('opacity', 0.12)
+      .attr('filter','url(#glow)');
+
+    /* Pill body */
+    sn.append('rect')
+      .attr('x', -PW/2).attr('y', -PH/2)
+      .attr('width', PW).attr('height', PH)
+      .attr('rx', 6)
+      .attr('fill', '#090D0A')
+      .attr('stroke', domain.color)
+      .attr('stroke-width', 1.35)
+      .attr('stroke-opacity', 0.88)
+      .attr('filter','url(#pill-shadow)');
+
+    /* Left accent bar */
+    sn.append('rect')
+      .attr('x', -PW/2).attr('y', -PH/2)
+      .attr('width', 3).attr('height', PH)
+      .attr('rx', 3)
+      .attr('fill', domain.color)
+      .attr('opacity', 0.7);
+
+    /* Label */
+    sn.append('text')
+      .attr('text-anchor','middle')
+      .attr('dy','0.35em')
+      .attr('fill','#D8E8DA')
+      .attr('font-family',"'JetBrains Mono', monospace")
+      .attr('font-size','9.8px')
+      .attr('letter-spacing','0.015em')
+      .text(pt.label);
+
+    /* Animate in: slide from domain node out to position */
+    sn.transition()
+      .delay(65 + i * 55)
+      .duration(360)
+      .ease(d3.easeBackOut.overshoot(1.2))
+      .attr('transform', `translate(${pt.x},${pt.y})`)
+      .style('opacity', 1);
+  });
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   COLLAPSE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function scheduleCollapse() {
+  clearTimeout(collapseTimer);
+  collapseTimer = setTimeout(collapse, 130);
+}
+
+function clearSkills(instant) {
+  if (instant) {
+    svg.selectAll('.sn').interrupt().remove();
+    svg.selectAll('.sl').interrupt().remove();
+  } else {
+    svg.selectAll('.sn')
+      .transition().duration(230).ease(d3.easeCubicIn)
+      .style('opacity', 0)
+      .on('end', function () { d3.select(this).remove(); });
+    svg.selectAll('.sl')
+      .transition().duration(220)
+      .attr('stroke-opacity', 0)
+      .on('end', function () { d3.select(this).remove(); });
+  }
+}
+
+function collapse() {
+  if (!activeId) return;
+  activeId = null;
+  hintEl.classList.remove('hidden');
+
+  /* Restore all domains */
+  DOMAINS.forEach(d => {
+    svg.select(`.dn-${d.id}`)
+      .transition('dim').duration(280).style('opacity', 1);
+    svg.select(`.bl-${d.id}`)
+      .transition('dim').duration(280).attr('stroke-opacity', 0.20);
+    svg.select(`.bl-glow-${d.id}`)
+      .transition('dim').duration(280).attr('stroke-opacity', 0.06);
+    svg.select(`.dn-${d.id} .d-main`)
+      .transition().duration(220).attr('r', NR).attr('stroke-width', 2);
+    svg.select(`.dn-${d.id} .d-glow`)
+      .transition().duration(220).attr('r', NR + 4).attr('opacity', 0.10);
+  });
+
+  clearSkills(false);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESPONSIVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(init, 160);
+});
+
+/* Click outside graph → collapse */
+document.addEventListener('click', (ev) => {
+  if (!ev.target.closest('.graph-shell')) collapse();
+});
+
+init();
+})();
+</script>
+</body>
+</html>

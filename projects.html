@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Harsha Vardhan R</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="board-bg"></div>
+
+<nav class="sitenav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html">Harsha Vardhan R</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="education.html">Education</a>
+      <a href="skills.html">Skills</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <h1>Projects</h1>
+</header>
+
+<section id="projects">
+  <div class="projects-timeline">
+    <div class="timeline-line" aria-hidden="true"></div>
+
+    <article class="timeline-item left">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <h3>Dextra — Smart Wrist-Hand Orthosis</h3>
+        <div class="designator">SIH 2025</div>
+        <p>A low-cost smart orthosis to assist upper-limb movement using embedded hardware and custom electronics. Involved circuit design, prototyping, and hardware integration. Finalist, Smart India Hackathon 2025.</p>
+      </div>
+    </article>
+
+    <article class="timeline-item right">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <h3>Sport Insights — Javelin Analysis</h3>
+        <div class="designator">Embedded · Analytics</div>
+        <p>Embedded IoT javelin-tracking system capturing release speed, throw angle, acceleration, flight time, and distance. Integrates a custom PCB, mobile/web dashboard, and ML for athlete performance feedback.</p>
+      </div>
+    </article>
+
+    <article class="timeline-item left">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <h3>Remote-Operated Stroke Rehabilitation Device</h3>
+        <div class="designator">Assistive · Embedded</div>
+        <p>Embedded assistive system supporting upper-limb rehabilitation for stroke patients — wireless control of elbow and finger movement via servo actuators, on a modular low-latency architecture.</p>
+      </div>
+    </article>
+
+    <article class="timeline-item right">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <h3>Smart Industrial Automation for CDAC</h3>
+        <div class="designator">Automation · IoT</div>
+        <p>Miniature smart irrigation and urban water management system built on PLC and ESP32, automating water distribution and monitoring parameters in real time.</p>
+      </div>
+    </article>
+
+    <article class="timeline-item left">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <h3>SERN — Smart Emergency Resource Network</h3>
+        <div class="designator">Web · Platform</div>
+        <p>Web platform connecting hospitals, blood banks, NGOs, ambulance services, volunteers, and donors — trust scoring, real-time availability, and transparent resource tracking. 19th place, BUILD2GETHER AI–SDG Hackathon.</p>
+      </div>
+    </article>
+
+    <article class="timeline-item right">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <h3>Snap Sync — Real-Time Photosynchronization</h3>
+        <div class="designator">Raspberry Pi</div>
+        <p>Raspberry Pi-based tethered photography system offering real-time image transfer, secure backup, and multi-device sync to prevent data loss during shoots.</p>
+      </div>
+    </article>
+
+    <article class="timeline-item left">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <h3>PenaltyPro — Smart Referee Assistant</h3>
+        <div class="designator">Embedded · Audio</div>
+        <p>ESP32-S3-based smart referee assistant for rugby, enabling real-time voice recording and penalty counting during matches. Portable device with secure audio storage and intuitive controls.</p>
+      </div>
+    </article>
+
+    <article class="timeline-item right">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <h3>Automotive CAN Bus Analytics</h3>
+        <div class="designator">Telemetry Platform</div>
+        <p>Developed an ESP32-based advanced vehicle telemetry platform providing comprehensive support for CAN Bus, CAN FD, MQTT, and K-Line protocols.</p>
+        <ul class="project-bullets">
+          <li>Effectively captured and analyzed deep ECU vehicle data utilizing SavvyCAN and Wireshark.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<footer>
+  Designed &amp; built by <span>Harsha Vardhan R</span> — Chennai, Tamil Nadu
+</footer>
+
+<script>
+  // Scroll reveal for timeline items
+  (function(){
+    const items = Array.from(document.querySelectorAll('.timeline-item'));
+    if(!items.length) return;
+
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const el = entry.target;
+          const idx = items.indexOf(el);
+          // stagger delay per item
+          const card = el.querySelector('.project-card');
+          if(card) card.style.transitionDelay = (idx % 6) * 80 + 'ms';
+          el.classList.add('visible');
+          obs.unobserve(el);
+        }
+      });
+    }, { root:null, rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+
+    items.forEach(i=> io.observe(i));
+  })();
+</script>
+
+</body>
+</html>
