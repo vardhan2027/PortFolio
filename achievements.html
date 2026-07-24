@@ -4,9 +4,269 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Achievements — Harsha Vardhan R</title>
+<meta name="description" content="Awards and recognitions earned by Harsha Vardhan R in engineering competitions and hackathons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* ─── Reset for this page ──────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { overflow: hidden; height: 100vh; }
+
+/* ─── Nav stays on top ─────────────────────────────────────── */
+.sitenav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
+
+/* ─── Full-viewport horizontal scroller ────────────────────── */
+.ach-scroller {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  cursor: grab;
+}
+.ach-scroller.dragging { cursor: grabbing; }
+
+/* ─── The strip that slides left/right ─────────────────────── */
+.ach-strip {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  will-change: transform;
+  transition: transform 0.02s linear;
+  position: relative;
+}
+
+/* ─── Global SVG Wave ──────────────────────────────────────── */
+.wave-svg {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ─── Each slide = one achievement, full-viewport-width ─────── */
+.ach-slide {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* ─── Dot on the line ──────────────────────────────────────── */
+.timeline-dot {
+  position: absolute;
+  left: 200px;
+  transform: translate(-50%, -50%);
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--trace, #3FBF6B);
+  border: 2px solid #030a05;
+  box-shadow: 0 0 10px rgba(63,191,107,.6), 0 0 24px rgba(63,191,107,.25);
+  z-index: 20;
+}
+
+/* ─── Stem dropping from dot ───────────────────────────────── */
+.ach-vertical-stem {
+  position: absolute;
+  left: 200px;
+  width: 1px;
+  background: rgba(63,191,107,0.3);
+  z-index: 6;
+  transform: translateX(-50%);
+}
+
+/* ─── Text Panels ──────────────────────────────────────────── */
+.ach-top-text {
+  position: absolute;
+  left: 200px;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 8;
+  padding-bottom: 8px;
+}
+.ach-bottom-text {
+  position: absolute;
+  left: 224px; /* Offset to the right of the stem */
+  z-index: 8;
+  max-width: 380px;
+  padding-top: 10px;
+}
+
+.ach-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: rgba(63,191,107,0.8);
+  letter-spacing: 0.12em;
+}
+
+.ach-big-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.6rem);
+  font-weight: 700;
+  color: #E8F2EA;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.ach-body {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  color: #8BA898;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.ach-pill {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: rgba(63,191,107,0.8);
+  background: rgba(63,191,107,0.06);
+  border: 1px solid rgba(63,191,107,0.18);
+  border-radius: 20px;
+  padding: 4px 12px;
+  letter-spacing: 0.05em;
+}
+
+/* ─── Right image panel ─────────────────────────────────────── */
+.ach-right {
+  position: absolute;
+  right: 0; top: 0;
+  width: 62%;
+  height: 100%;
+  z-index: 7; 
+}
+
+/* Primary image */
+.ach-img-primary {
+  position: absolute;
+  width: 46%;
+  aspect-ratio: 4/3;
+  left: 8%;
+  top: 50%;
+  transform: translateY(-58%);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 20px 70px rgba(0,0,0,.65);
+  border: 1px solid rgba(255,255,255,0.06);
+  will-change: transform;
+}
+.ach-img-primary.portrait {
+  width: 30%;
+  aspect-ratio: 3/4;
+  left: 14%;
+}
+.ach-img-primary img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: brightness(0.88) saturate(1.1);
+  transition: filter 0.4s;
+}
+
+/* Secondary image */
+.ach-img-secondary {
+  position: absolute;
+  width: 32%;
+  aspect-ratio: 4/3;
+  left: 46%;
+  top: 50%;
+  transform: translateY(-30%);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 16px 50px rgba(0,0,0,.55);
+  border: 1px solid rgba(255,255,255,0.05);
+  will-change: transform;
+}
+.ach-img-secondary img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  filter: brightness(0.82) saturate(1.05);
+  transition: filter 0.4s;
+}
+
+.ach-slide:hover .ach-img-primary img,
+.ach-slide:hover .ach-img-secondary img {
+  filter: brightness(0.96) saturate(1.15);
+}
+
+/* ─── Global progress bar at top ────────────────────────────── */
+.ach-progress {
+  position: fixed;
+  top: 64px; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(63,191,107,0.0), rgba(63,191,107,0.6));
+  z-index: 200;
+  transition: width 0.3s ease;
+  pointer-events: none;
+}
+
+/* ─── Slide counter ─────────────────────────────────────────── */
+.ach-counter {
+  position: fixed;
+  bottom: 36px;
+  right: 48px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: rgba(63,191,107,0.45);
+  letter-spacing: 0.12em;
+  z-index: 200;
+  pointer-events: none;
+}
+
+/* ─── Scroll hint ───────────────────────────────────────────── */
+.scroll-hint {
+  position: fixed;
+  bottom: 36px;
+  left: 64px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: rgba(63,191,107,0.38);
+  z-index: 200;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.scroll-hint.hidden { opacity: 0; }
+.sha { display: flex; gap: 3px; }
+.sha span {
+  width: 14px; height: 1.5px;
+  background: rgba(63,191,107,0.45); border-radius: 1px;
+  animation: sa 1.5s ease-in-out infinite;
+}
+.sha span:nth-child(2) { animation-delay: .15s; opacity: .65; }
+.sha span:nth-child(3) { animation-delay: .30s; opacity: .35; }
+@keyframes sa {
+  0%,100% { transform: translateX(0); }
+  50%      { transform: translateX(5px); opacity: .2; }
+}
+
+/* ─── Responsive ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  body { overflow: auto; height: auto; }
+  .ach-scroller { position: relative; overflow-y: auto; overflow-x: hidden; height: auto; cursor: default; }
+  .ach-strip { flex-direction: column; height: auto; }
+  .wave-svg { display: none; }
+  .ach-slide { width: 100%; height: auto; min-height: 100vh; padding: 120px 24px 32px; }
+  .ach-top-text, .ach-bottom-text { position: relative; left: auto; transform: none; text-align: left; max-width: 100%; }
+  .ach-top-text { padding-bottom: 12px; align-items: flex-start; }
+  .ach-bottom-text { padding-top: 0; }
+  .ach-right { position: relative; width: 100%; height: 55vw; margin-top: 32px; }
+  .ach-img-primary  { width: 58%; left: 2%; transform: none; top: 0; }
+  .ach-img-secondary{ width: 40%; left: 54%; transform: none; top: 20%; }
+  .ach-img-secondary{ width: 40%; left: 54%; transform: none; top: 20%; }
+  .scroll-hint, .ach-progress, .ach-counter { display: none; }
+  .timeline-dot, .ach-vertical-stem { display: none; }
+}
+</style>
 </head>
 <body>
 <div class="board-bg"></div>
@@ -24,35 +284,295 @@
   </div>
 </nav>
 
-<header class="page-head">
+<header class="page-head" style="position: fixed; width: 100%; z-index: 150; pointer-events: none;">
   <h1>Achievements</h1>
 </header>
 
-<section id="achievements">
-  <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-date">APR 2026</div>
-      <p><strong>Best Video Presentation Award</strong> — Mirabilis Design System-Level Architecture Competition, modeling and simulating complex SoC architectures among 900+ global teams.</p>
-    </div>
-    <div class="tl-item">
-      <div class="tl-date">MAR 2026</div>
-      <p><strong>Runner-up</strong> — Wild Card Entry, College Innovathon 4.0, showcasing a final-year project college-wide.</p>
-    </div>
-    <div class="tl-item">
-      <div class="tl-date">FEB 2026</div>
-      <p><strong>19th Place</strong> — BUILD2GETHER AI–SDG Hackathon, for SERN, an emergency medical resource coordination platform.</p>
-    </div>
-    <div class="tl-item">
-      <div class="tl-date">DEC 2025</div>
-      <p><strong>Finalist</strong> — Smart India Hackathon (SIH) 2025, Hardware Edition, for Dextra, a smart wrist-hand orthosis.</p>
-    </div>
-  </div>
-</section>
+<div class="ach-progress" id="achProgress"></div>
+<div class="ach-counter" id="achCounter">01 / 04</div>
+<div class="scroll-hint" id="scrollHint">
+  <span>drag or scroll</span>
+  <div class="sha"><span></span><span></span><span></span></div>
+</div>
 
-<footer>
-  Designed &amp; built by <span>Harsha Vardhan R</span> — Chennai, Tamil Nadu
-</footer>
+<div class="ach-scroller" id="achScroller">
+  <div class="ach-strip" id="achStrip">
+
+    <!-- Global Wave SVG will be injected here by JS -->
+
+    <!-- ── Slide 1 ── -->
+    <div class="ach-slide">
+      <div class="ach-top-text" id="top0">
+        <div class="ach-meta">APR 2026</div>
+      </div>
+      
+      <div class="ach-vertical-stem" id="stem0"></div>
+      <div class="timeline-dot" id="dot0"></div>
+      
+      <div class="ach-bottom-text" id="bot0">
+        <div class="ach-big-title">Best Video<br>Presentation Award</div>
+        <div class="ach-body">Mirabilis Design System-Level Architecture Competition — modeling and simulating complex SoC architectures among 900+ global teams.</div>
+        <span class="ach-pill">Mirabilis Design · Global</span>
+      </div>
+
+      <div class="ach-right">
+        <div class="ach-img-primary" id="p0">
+          <img src="images/Achievements/Mirablis.jpg" alt="Mirabilis competition photo">
+        </div>
+        <div class="ach-img-secondary" id="s0">
+          <img src="images/Achievements/Mirablis2.jpg" alt="Mirabilis award photo">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Slide 2 ── -->
+    <div class="ach-slide">
+      <div class="ach-top-text" id="top1">
+        <div class="ach-meta">MAR 2026</div>
+      </div>
+      
+      <div class="ach-vertical-stem" id="stem1"></div>
+      <div class="timeline-dot" id="dot1"></div>
+
+      <div class="ach-bottom-text" id="bot1">
+        <div class="ach-big-title">Runner-up<br>Wild Card Entry</div>
+        <div class="ach-body">College Innovathon 4.0 — showcasing a final-year embedded systems project in a college-wide innovation competition, earning a runner-up position.</div>
+        <span class="ach-pill">Innovathon 4.0 · Runner-up</span>
+      </div>
+
+      <div class="ach-right">
+        <div class="ach-img-primary" id="p1">
+          <img src="images/Achievements/Innovathon.jpg" alt="Innovathon event photo">
+        </div>
+        <div class="ach-img-secondary" id="s1">
+          <img src="images/Achievements/Innovathon2jpg.jpg" alt="Innovathon award photo">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Slide 3 ── -->
+    <div class="ach-slide">
+      <div class="ach-top-text" id="top2">
+        <div class="ach-meta">FEB 2026</div>
+      </div>
+      
+      <div class="ach-vertical-stem" id="stem2"></div>
+      <div class="timeline-dot" id="dot2"></div>
+
+      <div class="ach-bottom-text" id="bot2">
+        <div class="ach-big-title">19th Place<br>BUILD2GETHER</div>
+        <div class="ach-body">AI–SDG Hackathon for SERN — an emergency medical resource coordination platform connecting hospitals, blood banks, NGOs, and volunteers.</div>
+        <span class="ach-pill">AI–SDG Hackathon · Top 20</span>
+      </div>
+
+      <div class="ach-right">
+        <div class="ach-img-primary" id="p2">
+          <img src="images/Achievements/B2G.jpg" alt="BUILD2GETHER hackathon photo">
+        </div>
+        <div class="ach-img-secondary" id="s2">
+          <img src="images/Achievements/B2G2.png" alt="BUILD2GETHER presentation photo">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Slide 4 ── -->
+    <div class="ach-slide">
+      <div class="ach-top-text" id="top3">
+        <div class="ach-meta">DEC 2025</div>
+      </div>
+      
+      <div class="ach-vertical-stem" id="stem3"></div>
+      <div class="timeline-dot" id="dot3"></div>
+
+      <div class="ach-bottom-text" id="bot3">
+        <div class="ach-big-title">Finalist<br>Smart India Hackathon</div>
+        <div class="ach-body">SIH 2025 Hardware Edition — Dextra, a smart wrist-hand orthosis designed to assist upper-limb movement recovery using embedded electronics and custom PCB design.</div>
+        <span class="ach-pill">SIH 2025 · Hardware Finalist</span>
+      </div>
+
+      <div class="ach-right">
+        <div class="ach-img-primary portrait" id="p3">
+          <img src="images/Achievements/SIH.jpg" alt="Smart India Hackathon photo">
+        </div>
+        <div class="ach-img-secondary" id="s3">
+          <img src="images/Achievements/SIH2.jpg" alt="SIH team photo">
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /strip -->
+</div><!-- /scroller -->
 
 <script src="pcb-bg.js"></script>
+<script>
+(function () {
+  const N        = 4;
+  const scroller = document.getElementById('achScroller');
+  const strip    = document.getElementById('achStrip');
+  const progress = document.getElementById('achProgress');
+  const counter  = document.getElementById('achCounter');
+  const hint     = document.getElementById('scrollHint');
+
+  let curX     = 0;
+  let targetX  = 0;
+  let vw       = window.innerWidth;
+  let vh       = window.innerHeight;
+  let maxX     = (N - 1) * vw;
+  let raf      = null;
+
+  // ── Wave Setup ──────────────────────────────────────────────
+  const waveSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  waveSvg.setAttribute('class', 'wave-svg');
+  strip.insertBefore(waveSvg, strip.firstChild);
+
+  const AMPLITUDE = 40; 
+  let WAVELENGTH = vw;
+  const CENTER_Y = vh / 2;
+  const DOT_X = 200; // x-coordinate of the dot relative to the slide
+
+  function waveY(x) {
+    // Start the sine wave phase at the dot so it's perfectly centered (CENTER_Y)
+    return CENTER_Y + Math.sin((x - DOT_X) / WAVELENGTH * 2 * Math.PI) * AMPLITUDE;
+  }
+
+  function drawWave() {
+    vw = window.innerWidth;
+    vh = window.innerHeight;
+    WAVELENGTH = vw; // keep it synced with viewport width
+    maxX = (N - 1) * vw;
+    const totalW = N * vw;
+
+    waveSvg.setAttribute('viewBox', `0 0 ${totalW} ${vh}`);
+    waveSvg.style.width = totalW + 'px';
+
+    let path = '';
+    for (let x = 0; x <= totalW; x += 5) {
+      const y = waveY(x);
+      path += (x === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+    }
+
+    waveSvg.innerHTML = `
+      <defs>
+        <filter id="wg" x="-30%" y="-80%" width="160%" height="260%">
+          <feGaussianBlur stdDeviation="5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path d="${path}" fill="none" stroke="rgba(63,191,107,0.06)" stroke-width="22" stroke-linecap="round"/>
+      <path d="${path}" fill="none" stroke="rgba(63,191,107,0.22)" stroke-width="2.5" stroke-linecap="round" filter="url(#wg)"/>
+      <path d="${path}" fill="none" stroke="rgba(63,191,107,0.6)"  stroke-width="1.5" stroke-linecap="round"/>
+    `;
+
+    // Position dots and split text
+    for (let i = 0; i < N; i++) {
+      const dotX = i * vw + DOT_X; 
+      const y = waveY(dotX);
+      
+      const dot = document.getElementById('dot' + i);
+      const topText = document.getElementById('top' + i);
+      const botText = document.getElementById('bot' + i);
+      const stem = document.getElementById('stem' + i);
+      
+      if (dot) dot.style.top = y + 'px';
+      if (topText) topText.style.bottom = (vh - y + 16) + 'px';
+      
+      // The stem connects the dot down to the bottom text
+      const stemHeight = 40; // 40px drop
+      if (stem) {
+        stem.style.top = y + 'px';
+        stem.style.height = stemHeight + 'px';
+      }
+      
+      if (botText) botText.style.top = (y + stemHeight) + 'px';
+    }
+  }
+
+  // ── Eased render loop ───────────────────────────────────────
+  function loop() {
+    const diff = targetX - curX;
+    if (Math.abs(diff) < 0.3) {
+      curX = targetX;
+    } else {
+      curX += diff * 0.1;
+    }
+
+    strip.style.transform = 'translateX(' + (-curX) + 'px)';
+
+    // Parallax on images
+    for (let i = 0; i < N; i++) {
+      const slideX = i * vw;
+      const rel    = curX - slideX;
+      const p      = document.getElementById('p' + i);
+      const s      = document.getElementById('s' + i);
+      if (p) p.style.transform = 'translateY(-58%) translateX(' + (-rel * 0.08).toFixed(2) + 'px)';
+      if (s) s.style.transform = 'translateY(-30%) translateX(' + (-rel * 0.13).toFixed(2) + 'px)';
+    }
+
+    const pct = (curX / maxX) * 100;
+    progress.style.width = pct + 'vw';
+
+    const slide = Math.round(curX / vw) + 1;
+    counter.textContent = String(slide).padStart(2,'0') + ' / ' + String(N).padStart(2,'0');
+
+    if (curX > 40) hint.classList.add('hidden');
+    else            hint.classList.remove('hidden');
+
+    raf = requestAnimationFrame(loop);
+  }
+
+  function clamp(v) { return Math.max(0, Math.min(maxX, v)); }
+
+  scroller.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    targetX = clamp(targetX + (e.deltaY || e.deltaX) * 1.2);
+  }, { passive: false });
+
+  let isDown = false, mStartX = 0, mStartTarget = 0;
+  scroller.addEventListener('mousedown', function (e) {
+    isDown = true; mStartX = e.clientX; mStartTarget = targetX;
+    scroller.classList.add('dragging');
+  });
+  window.addEventListener('mouseup',   function () { isDown = false; scroller.classList.remove('dragging'); });
+  window.addEventListener('mousemove', function (e) {
+    if (!isDown) return;
+    targetX = clamp(mStartTarget - (e.clientX - mStartX) * 1.1);
+  });
+
+  let tStartX = 0, tStartT = 0;
+  scroller.addEventListener('touchstart', function (e) {
+    tStartX = e.touches[0].clientX; tStartT = targetX;
+  }, { passive: true });
+  scroller.addEventListener('touchmove', function (e) {
+    e.preventDefault();
+    targetX = clamp(tStartT - (e.touches[0].clientX - tStartX));
+  }, { passive: false });
+
+  let snapTimer = null;
+  function scheduleSnap() {
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(function () {
+      const nearest = Math.round(targetX / vw) * vw;
+      targetX = nearest;
+    }, 180);
+  }
+  scroller.addEventListener('wheel',      scheduleSnap, { passive: true });
+  window.addEventListener('mouseup',      scheduleSnap);
+  scroller.addEventListener('touchend',   scheduleSnap);
+
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { targetX = clamp(targetX + vw); }
+    if (e.key === 'ArrowLeft')  { targetX = clamp(targetX - vw); }
+  });
+
+  window.addEventListener('resize', function () {
+    drawWave();
+    const slide = Math.round(curX / (vw || 1));
+    targetX = curX = slide * vw;
+  });
+
+  drawWave();
+  loop();
+})();
+</script>
 </body>
 </html>
