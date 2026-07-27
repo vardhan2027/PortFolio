@@ -13,27 +13,20 @@
 
 <nav class="sitenav">
   <div class="nav-inner">
-    <a class="nav-brand" href="index.html">Harsha Vardhan R</a>
+    <a class="nav-brand" href="#top" class="active">Harsha Vardhan R</a>
     <div class="nav-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="projects.html">Projects</a>
-      <a href="achievements.html">Achievements</a>
-      <a href="education.html">Education</a>
-      <a href="skills.html">Skills</a>
+      <a href="#top">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
     </div>
   </div>
 </nav>
 
-<header class="hero">
-  <svg class="hero-schematic" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20 40 H80 V90 H140 V150 H180" stroke="#3FBF6B" stroke-width="1.2" opacity="0.6"/>
-    <path d="M20 100 H60 V60 H120" stroke="#3FBF6B" stroke-width="1.2" opacity="0.4"/>
-    <circle cx="80" cy="90" r="4" fill="#3FBF6B"/>
-    <circle cx="140" cy="150" r="4" fill="#C8875A"/>
-    <circle cx="20" cy="40" r="3" fill="#3FBF6B"/>
-    <rect x="55" y="120" width="30" height="16" stroke="#7C8F80" stroke-width="1"/>
-  </svg>
-  
+<header id="top" class="hero">
+
+
   <div class="hero-content">
     <div class="hero-text">
       <div class="eyebrow">Chennai, Tamil Nadu · Available for opportunities</div>
@@ -56,6 +49,37 @@
       GitHub: vardhan2027
     </a>
   </div>
+  <div class="hero-cta-row" style="margin-top: 40px;">
+    <a href="Harsha_Vardhan_Resume.pdf" download class="resume-btn hero-resume-btn" style="
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #0d1117;
+      background: #3FBF6B;
+      padding: 12px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 16px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(63,191,107,0.3);
+    ">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      Download Resume
+    </a>
+  </div>
+  <style>
+    .hero-resume-btn:hover {
+      background: #4de581 !important;
+      box-shadow: 0 0 25px rgba(63,191,107,0.6) !important;
+      transform: translateY(-2px);
+    }
+  </style>
     </div>
     
     <div class="hero-image-container">
@@ -132,7 +156,366 @@
   </div>
 </section>
 
+<!-- ═══════════════ PROJECTS ═══════════════ -->
+<header class="page-head" id="projects">
+  <h1>Projects</h1>
+</header>
 
+<section id="projects-section">
+  <div class="projects-timeline">
+    <div class="timeline-line" aria-hidden="true"></div>
+
+    <article class="timeline-item left">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <h3>Dextra — Smart Wrist-Hand Orthosis</h3>
+            <div class="designator">SIH 2025</div>
+            <p>A low-cost smart orthosis to assist upper-limb movement using embedded hardware and custom electronics. Involved circuit design, prototyping, and hardware integration. Finalist, Smart India Hackathon 2025.</p>
+          </div>
+          <div class="project-card-back">
+            <img src="images/projects/Dextra.png" alt="Dextra — Smart Wrist-Hand Orthosis">
+            <div class="back-overlay"></div>
+            
+          </div>
+        </div>
+    <a href="https://github.com/vardhan2027/SIH-Dextra-Wrist-Hand-Orthosis" class="github-link" target="_blank" aria-label="GitHub Repo"><img src="images/skills/github.png" alt="GitHub"></a>
+      </div>
+    </article>
+
+    <article class="timeline-item right">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <h3>Sport Insights — Javelin Analysis</h3>
+            <div class="designator">Embedded · Analytics</div>
+            <p>Embedded IoT javelin-tracking system capturing release speed, throw angle, acceleration, flight time, and distance. Integrates a custom PCB, mobile/web dashboard, and ML for athlete performance feedback.</p>
+          </div>
+          <div class="project-card-back">
+            <img src="images/Projects/Javelin.png" alt="Sport Insights — Javelin Analysis">
+            <div class="back-overlay"></div>
+            </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="timeline-item left">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <h3>Remote-Operated Stroke Rehabilitation Device</h3>
+            <div class="designator">Assistive · Embedded</div>
+            <p>Embedded assistive system supporting upper-limb rehabilitation for stroke patients — wireless control of elbow and finger movement via servo actuators, on a modular low-latency architecture.</p>
+          </div>
+          <div class="project-card-back">
+            <img src="images/Projects/RemoteControlledRehabitationDevice.png" alt="Remote-Operated Stroke Rehabilitation Device">
+            <div class="back-overlay"></div>
+            
+          </div>
+        </div>
+    <a href="https://github.com/vardhan2027/Easa-Stoke-Patient-Ramachandra" class="github-link" target="_blank" aria-label="GitHub Repo"><img src="images/skills/github.png" alt="GitHub"></a>
+      </div>
+    </article>
+
+    <article class="timeline-item right">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <h3>Smart Industrial Automation for CDAC</h3>
+            <div class="designator">Automation · IoT</div>
+            <p>Miniature smart irrigation and urban water management system built on PLC and ESP32, automating water distribution and monitoring parameters in real time.</p>
+          </div>
+          <div class="project-card-back">
+            <img src="images/projects/IndustrialAutomation.png" alt="Smart Industrial Automation for CDAC">
+            <div class="back-overlay"></div>
+            </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="timeline-item left">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <h3>SERN — Smart Emergency Resource Network</h3>
+            <div class="designator">Web · Platform</div>
+            <p>Web platform connecting hospitals, blood banks, NGOs, ambulance services, volunteers, and donors — trust scoring, real-time availability, and transparent resource tracking. 19th place, BUILD2GETHER AI–SDG Hackathon.</p>
+          </div>
+          <div class="project-card-back">
+            <img src="images/projects/SERN.png" alt="SERN — Smart Emergency Resource Network">
+            <div class="back-overlay"></div>
+            
+          </div>
+        </div>
+    <a href="https://github.com/vardhan2027/sern" class="github-link" target="_blank" aria-label="GitHub Repo"><img src="images/skills/github.png" alt="GitHub"></a>
+      </div>
+    </article>
+
+    <article class="timeline-item right">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <h3>Snap Sync — Real-Time Photosynchronization</h3>
+            <div class="designator">Raspberry Pi</div>
+            <p>Raspberry Pi-based tethered photography system offering real-time image transfer, secure backup, and multi-device sync to prevent data loss during shoots.</p>
+          </div>
+          <div class="project-card-back">
+            <img src="images/projects/SnapSync.png" alt="Snap Sync — Real-Time Photosynchronization">
+            <div class="back-overlay"></div>
+            </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="timeline-item left">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <h3>PenaltyPro — Smart Referee Assistant</h3>
+            <div class="designator">Embedded · Audio</div>
+            <p>ESP32-S3-based smart referee assistant for rugby, enabling real-time voice recording and penalty counting during matches. Portable device with secure audio storage and intuitive controls.</p>
+          </div>
+          <div class="project-card-back">
+            <img src="images/Projects/PenaltyPro.png" alt="PenaltyPro — Smart Referee Assistant">
+            <div class="back-overlay"></div>
+            </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="timeline-item right">
+      <div class="timeline-dot" aria-hidden="true"></div>
+      <div class="project-card">
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <h3>Automotive CAN Bus Analytics</h3>
+            <div class="designator">Telemetry Platform</div>
+            <p>Developed an ESP32-based advanced vehicle telemetry platform providing comprehensive support for CAN Bus, CAN FD, MQTT, and K-Line protocols. Effectively captured and analyzed deep ECU vehicle data utilizing SavvyCAN and Wireshark.</p>
+          </div>
+          <div class="project-card-back">
+            <img src="images/projects/CAN%20bus.png" alt="Automotive CAN Bus Analytics">
+            <div class="back-overlay"></div>
+            
+          </div>
+        </div>
+    <a href="https://github.com/vardhan2027/CAN-" class="github-link" target="_blank" aria-label="GitHub Repo"><img src="images/skills/github.png" alt="GitHub"></a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ═══════════════ ACHIEVEMENTS ═══════════════ -->
+
+<section id="achievements" class="horizontal-scroll-wrapper" style="height: 400vh; position: relative; background: transparent; z-index: 10; padding: 0; max-width: none; margin: 0;">
+  <div class="sticky-container" style="position: sticky; top: 0; height: 100vh; width: 100vw; overflow: hidden;">
+    <header class="page-head" style="position: absolute; top: 0; left: 0; width: 100%; z-index: 150; pointer-events: none; padding-top: 80px; background: transparent;">
+      <h1>Achievements</h1>
+    </header>
+    <div class="ach-progress" id="achProgress"></div>
+<div class="ach-counter" id="achCounter">01 / 04</div>
+<div class="scroll-hint" id="scrollHint">
+  <span>drag or scroll</span>
+  <div class="sha"><span></span><span></span><span></span></div>
+</div>
+
+<div class="ach-scroller" id="achScroller">
+  <div class="ach-strip" id="achStrip">
+
+    <!-- Global Wave SVG will be injected here by JS -->
+
+    <!-- ── Slide 1 ── -->
+    <div class="ach-slide">
+      <div class="ach-top-text" id="top0">
+        <div class="ach-meta">APR 2026</div>
+      </div>
+      
+      <div class="ach-vertical-stem" id="stem0"></div>
+      <div class="ach-dot" id="dot0"></div>
+      
+      <div class="ach-bottom-text" id="bot0">
+        <div class="ach-big-title">Best Video<br>Presentation Award</div>
+        <div class="ach-body">Mirabilis Design System-Level Architecture Competition — modeling and simulating complex SoC architectures among 900+ global teams.</div>
+        <span class="ach-pill">Mirabilis Design · Global</span>
+      </div>
+
+      <div class="ach-right">
+        <div class="ach-img-primary" id="p0">
+          <img src="images/Achievements/Mirablis.jpg" alt="Mirabilis competition photo">
+        </div>
+        <div class="ach-img-secondary" id="s0">
+          <img src="images/Achievements/Mirablis2.jpg" alt="Mirabilis award photo">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Slide 2 ── -->
+    <div class="ach-slide">
+      <div class="ach-top-text" id="top1">
+        <div class="ach-meta">MAR 2026</div>
+      </div>
+      
+      <div class="ach-vertical-stem" id="stem1"></div>
+      <div class="ach-dot" id="dot1"></div>
+
+      <div class="ach-bottom-text" id="bot1">
+        <div class="ach-big-title">Runner-up<br>Wild Card Entry</div>
+        <div class="ach-body">College Innovathon 4.0 — showcasing a final-year embedded systems project in a college-wide innovation competition, earning a runner-up position.</div>
+        <span class="ach-pill">Innovathon 4.0 · Runner-up</span>
+      </div>
+
+      <div class="ach-right">
+        <div class="ach-img-primary" id="p1">
+          <img src="images/Achievements/Innovathon.jpg" alt="Innovathon event photo">
+        </div>
+        <div class="ach-img-secondary" id="s1">
+          <img src="images/Achievements/Innovathon2jpg.jpg" alt="Innovathon award photo">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Slide 3 ── -->
+    <div class="ach-slide">
+      <div class="ach-top-text" id="top2">
+        <div class="ach-meta">FEB 2026</div>
+      </div>
+      
+      <div class="ach-vertical-stem" id="stem2"></div>
+      <div class="ach-dot" id="dot2"></div>
+
+      <div class="ach-bottom-text" id="bot2">
+        <div class="ach-big-title">19th Place<br>BUILD2GETHER</div>
+        <div class="ach-body">AI–SDG Hackathon for SERN — an emergency medical resource coordination platform connecting hospitals, blood banks, NGOs, and volunteers.</div>
+        <span class="ach-pill">AI–SDG Hackathon · Top 20</span>
+      </div>
+
+      <div class="ach-right">
+        <div class="ach-img-primary" id="p2">
+          <img src="images/Achievements/B2G.jpg" alt="BUILD2GETHER hackathon photo">
+        </div>
+        <div class="ach-img-secondary" id="s2">
+          <img src="images/Achievements/B2G2.png" alt="BUILD2GETHER presentation photo">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Slide 4 ── -->
+    <div class="ach-slide">
+      <div class="ach-top-text" id="top3">
+        <div class="ach-meta">DEC 2025</div>
+      </div>
+      
+      <div class="ach-vertical-stem" id="stem3"></div>
+      <div class="ach-dot" id="dot3"></div>
+
+      <div class="ach-bottom-text" id="bot3">
+        <div class="ach-big-title">Finalist<br>Smart India Hackathon</div>
+        <div class="ach-body">SIH 2025 Hardware Edition — Dextra, a smart wrist-hand orthosis designed to assist upper-limb movement recovery using embedded electronics and custom PCB design.</div>
+        <span class="ach-pill">SIH 2025 · Hardware Finalist</span>
+      </div>
+
+      <div class="ach-right">
+        <div class="ach-img-primary portrait" id="p3">
+          <img src="images/Achievements/SIH.jpg" alt="Smart India Hackathon photo">
+        </div>
+        <div class="ach-img-secondary" id="s3">
+          <img src="images/Achievements/SIH2.jpg" alt="SIH team photo">
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /strip -->
+</div><!-- /scroller -->
+  </div>
+</section>
+
+
+<!-- ═══════════════ EDUCATION & CERTIFICATIONS ═══════════════ -->
+<header class="page-head" id="education">
+  <h1>Education</h1>
+</header>
+
+<section id="education">
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="school">Sri Sairam Engineering College</div>
+      <div class="degree">B.E. — Electronics &amp; Communication Engineering</div>
+      <div class="meta"><span>Sept 2023 – Present</span><span>CGPA: 7.63 / 10.00</span></div>
+    </div>
+    <div class="edu-card">
+      <div class="school">Kurinji Senior Secondary School</div>
+      <div class="degree">10th CBSE — 80% · 12th CBSE — 74%</div>
+      <div class="meta"><span>Namakkal, India</span><span>2021 / 2023</span></div>
+    </div>
+  </div>
+</section>
+
+<header class="page-head" id="certifications">
+  <h1>Certifications</h1>
+</header>
+
+<section id="certifications">
+  <div class="cert-grid">
+
+    <!-- Stateflow Onramp — HAS IMAGE → flip card -->
+    <div class="cert-card cert-card--flip">
+      <div class="cert-card-inner">
+        <div class="cert-card-front">
+          <span class="cert-issuer">MathWorks Training Services</span>
+          <div class="cert-title">Stateflow Onramp</div>
+          <p>Self-paced training in designing state machines, event-driven logic, transition management, and model-based development for embedded and control systems.</p>
+        </div>
+        <div class="cert-card-back">
+          <img src="images/Certifications/StateFlow.jpg" alt="Stateflow Onramp Certificate">
+        </div>
+      </div>
+    </div>
+
+    <!-- Learning MATLAB — HAS IMAGE → flip card -->
+    <div class="cert-card cert-card--flip">
+      <div class="cert-card-inner">
+        <div class="cert-card-front">
+          <span class="cert-issuer">LinkedIn Learning</span>
+          <div class="cert-title">Learning MATLAB</div>
+          <p>Foundational course covering MATLAB fundamentals for data analysis, scripting, and engineering computation.</p>
+        </div>
+        <div class="cert-card-back">
+          <img src="images/Certifications/MATLABlinkedin.jpg" alt="Learning MATLAB Certificate">
+        </div>
+      </div>
+    </div>
+
+    <!-- NPTEL — NO IMAGE → plain card, no flip -->
+    <div class="cert-card">
+      <span class="cert-issuer">NPTEL</span>
+      <div class="cert-title">Computer Networks</div>
+      <p>Course covering core networking concepts including protocols, architectures, and data communication fundamentals.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<section id="skills-section" style="padding-top: 0; margin-top: -20px;">
+  <header class="page-head" id="skills" style="display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 0;">
+    <h1 style="margin: 0;">Skills</h1>
+  </header>
+  <div class="graph-shell">
+    <svg id="kg" role="img" aria-label="Interactive skills knowledge graph"></svg>
+
+
+  </div>
+</section>
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script src="pcb-bg.js"></script>
 <script>
   // Typewriter for the role line
   (function(){
@@ -159,7 +542,1103 @@
 </script>
 
 
+<script>
+// Sticky Horizontal Scroll for Achievements
+(function() {
+  const wrapper = document.querySelector('.horizontal-scroll-wrapper');
+  const strip = document.getElementById('achStrip');
+  const progress = document.getElementById('achProgress');
+  const counter = document.getElementById('achCounter');
+  const hint = document.getElementById('scrollHint');
+  const scroller = document.getElementById('achScroller');
+  const N = 4; // 4 slides
+  
+  if(scroller) {
+    scroller.style.position = 'absolute';
+    scroller.style.top = '0';
+    scroller.style.left = '0';
+    scroller.style.width = '100vw';
+    scroller.style.height = '100vh';
+  }
+  
+  const waveSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  waveSvg.setAttribute('class', 'wave-svg');
+  if(strip) strip.insertBefore(waveSvg, strip.firstChild);
+  
+  let vw = window.innerWidth;
+  let vh = window.innerHeight;
+  
+  function drawWave() {
+    vw = window.innerWidth;
+    vh = window.innerHeight;
+    const totalW = N * vw;
+    waveSvg.setAttribute('viewBox', `0 0 ${totalW} ${vh}`);
+    waveSvg.style.width = totalW + 'px';
+    
+    let path = '';
+    for (let x = 0; x <= totalW; x += 5) {
+      const y = vh / 2 + Math.sin((x - 200) / vw * 2 * Math.PI) * 40;
+      path += (x === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+    }
+    
+    waveSvg.innerHTML = `
+      <defs>
+        <filter id="wg" x="-30%" y="-80%" width="160%" height="260%">
+          <feGaussianBlur stdDeviation="5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path d="${path}" fill="none" stroke="rgba(63,191,107,0.06)" stroke-width="22" stroke-linecap="round"/>
+      <path d="${path}" fill="none" stroke="rgba(63,191,107,0.22)" stroke-width="2.5" stroke-linecap="round" filter="url(#wg)"/>
+      <path d="${path}" fill="none" stroke="rgba(63,191,107,0.6)"  stroke-width="1.5" stroke-linecap="round"/>
+    `;
+    
+    for (let i = 0; i < N; i++) {
+      const dotX = i * vw + 200; 
+      const y = vh / 2 + Math.sin((dotX - 200) / vw * 2 * Math.PI) * 40;
+      
+      const dot = document.getElementById('dot' + i);
+      const topText = document.getElementById('top' + i);
+      const botText = document.getElementById('bot' + i);
+      const stem = document.getElementById('stem' + i);
+      
+      if (dot) dot.style.top = y + 'px';
+      if (topText) topText.style.bottom = (vh - y + 16) + 'px';
+      if (stem) {
+        stem.style.top = y + 'px';
+        stem.style.height = '40px';
+      }
+      if (botText) botText.style.top = (y + 40) + 'px';
+    }
+  }
+  
+  window.addEventListener('resize', drawWave);
+  drawWave();
 
-<script src="pcb-bg.js"></script>
+  window.addEventListener('scroll', () => {
+    if (!wrapper || !strip) return;
+    const rect = wrapper.getBoundingClientRect();
+    const maxScroll = rect.height - window.innerHeight;
+    let scrollPos = -rect.top;
+    
+    if (scrollPos < 0) scrollPos = 0;
+    if (scrollPos > maxScroll) scrollPos = maxScroll;
+    
+    let progressPct = maxScroll > 0 ? scrollPos / maxScroll : 0;
+    
+    const maxX = (N - 1) * vw;
+    const curX = progressPct * maxX;
+    
+    strip.style.transform = `translateX(${-curX}px)`;
+    
+    for (let i = 0; i < N; i++) {
+      const slideX = i * vw;
+      const rel = curX - slideX;
+      const p = document.getElementById('p' + i);
+      const s = document.getElementById('s' + i);
+      if (p) p.style.transform = `translateY(-58%) translateX(${(-rel * 0.08).toFixed(2)}px)`;
+      if (s) s.style.transform = `translateY(-30%) translateX(${(-rel * 0.13).toFixed(2)}px)`;
+    }
+    
+    if (progress) progress.style.width = (progressPct * 100) + 'vw';
+    
+    const currentSlide = Math.min(N, Math.max(1, Math.round(progressPct * (N - 1)) + 1));
+    if (counter) counter.textContent = String(currentSlide).padStart(2,'0') + ' / ' + String(N).padStart(2,'0');
+    
+    if (hint && progressPct > 0.05) hint.classList.add('hidden');
+    else if (hint) hint.classList.remove('hidden');
+  });
+})();
+</script>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script>
+(function () {
+'use strict';
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DATA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const DOMAINS = [
+  { id:'software', color:'#3FBF6B', angle:-45, lines:['Software','Dev'],
+    skills:[
+      {label:'C', icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg'},
+      {label:'C++', icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg'},
+      {label:'Python', icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg'},
+      {label:'Java (Basics)', icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg'},
+      {label:'SQL (Basics)', icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg'}
+    ] },
+  { id:'embedded', color:'#C8875A', angle: 45, lines:['Embedded','Systems'],
+    skills:[
+      {label:'STM32', icon:'images/skills/stm32.png', subSkills:[
+        {label:'HAL', icon:'https://api.iconify.design/mdi:layers-outline.svg?color=%23ffffff'},
+        {label:'Register Level', icon:'https://api.iconify.design/mdi:cpu-32-bit.svg?color=%23ffffff'}
+      ]},
+      {label:'Microcontrollers', icon:'images/skills/microcontroller.png', subSkills:[
+        {label:'Arduino', icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg'},
+        {label:'Espressif', icon:'images/skills/espressif_systems.png'}
+      ]},
+      {label:'Firmware Dev', icon:'images/skills/firmwaredev.png'},
+      {label:'PCB Design', icon:'images/skills/pcb.png', subSkills:[
+        {label:'EasyEDA', icon:'images/skills/easyeda.png'},
+        {label:'Eagle', icon:'images/skills/eagle.png'}
+      ]}
+    ] },
+  { id:'tools',    color:'#5B9BD5', angle: 135, lines:['Tools'],
+    skills:[
+      {label:'MATLAB', icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matlab/matlab-original.svg', subSkills:[
+        {label:'Simulink', icon:'images/skills/simulink.png'},
+        {label:'Stateflow', icon:'images/skills/StateFlow.png'}
+      ]},
+      {label:'Altair Embed', icon:'images/skills/altair_embed.png', subSkills:[
+        {label:'HIL', icon:'images/skills/hardwareintheloop.png'},
+        {label:'Stateflow', icon:'images/skills/StateFlow.png'}
+      ]},
+      {label:'Linux', icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg'},
+      {label:'Git', icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg'},
+      {label:'GitHub', icon:'https://api.iconify.design/simple-icons:github.svg?color=%23ffffff'},
+      {label:'VS Code', icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg', subSkills:[
+        {label:'PlatformIO', icon:'images/skills/PLatformIO.png'}
+      ]}
+    ] },
+  { id:'soft',     color:'#9B6DD6', angle:-135,lines:['Soft','Skills'],
+    skills:[
+      {label:'Problem Solving', icon:'https://api.iconify.design/mdi:lightbulb-on-outline.svg?color=%23c8a0ff'},
+      {label:'Adaptability', icon:'https://api.iconify.design/mdi:swap-horizontal-circle-outline.svg?color=%23c8a0ff'},
+      {label:'Communication', icon:'https://api.iconify.design/mdi:forum-outline.svg?color=%23c8a0ff'},
+      {label:'Quick Learner', icon:'https://api.iconify.design/mdi:school-outline.svg?color=%23c8a0ff'},
+      {label:'Time Management', icon:'https://api.iconify.design/mdi:clock-outline.svg?color=%23c8a0ff'}
+    ] }
+];
+
+/* CPU chip accent colours (independent of domain colours) */
+const CPU = {
+  purple : '#7B3FFF',
+  cyan   : '#00C8FF',
+  orange : '#FF8040',
+  face   : '#06061C',
+  text   : '#D8EEFF',
+  sub    : '#00C8FF',
+};
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HELPERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+const toRad = d => d * Math.PI / 180;
+
+function hexPath(r, angleDeg = 30) {
+  return Array.from({length:6}, (_,i) => {
+    const a = toRad(60*i + angleDeg);
+    return `${i?'L':'M'}${(r*Math.cos(a)).toFixed(2)},${(r*Math.sin(a)).toFixed(2)}`;
+  }).join('') + ' Z';
+}
+
+function chipPath(w, h, cut) {
+  const c = cut ?? 2; // Sharp corners for CPU square
+  const x=-w/2, y=-h/2;
+  return `M${x+c},${y} L${x+w-c},${y} L${x+w},${y+c} L${x+w},${y+h-c}` +
+         ` L${x+w-c},${y+h} L${x+c},${y+h} L${x},${y+h-c} L${x},${y+c} Z`;
+}
+
+function route45(x1,y1,x2,y2) {
+  const dx=x2-x1, dy=y2-y1;
+  const ax=Math.abs(dx), ay=Math.abs(dy);
+  const sx=Math.sign(dx)||0, sy=Math.sign(dy)||0;
+  if (Math.abs(ax-ay)<2) return [{x:x1,y:y1},{x:x2,y:y2}];
+  if (ax>ay) return [{x:x1,y:y1},{x:x1+sx*(ax-ay),y:y1},{x:x2,y:y2}];
+  return [{x:x1,y:y1},{x:x1,y:y1+sy*(ay-ax)},{x:x2,y:y2}];
+}
+function ptsToD(pts){
+  return pts.map((p,i)=>`${i?'L':'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   LAYOUT VARS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+let W, H, CX, CY, DR, SR, CR, NR;
+const shell  = document.querySelector('.graph-shell');
+
+let   svg, activeId = null;
+let   panX = 0, panY = 0, isPanning = false;
+let   activeSubPt = null;
+let   lastEnterTime = 0;
+
+function dPos(a){ return {x: CX+DR*Math.cos(toRad(a)), y: CY+DR*Math.sin(toRad(a))}; }
+
+function skillPositions(domain) {
+  const dp = dPos(domain.angle);
+  const n  = domain.skills.length;
+  const spread = Math.min(180, 32*n); // Increased max spread slightly
+  return domain.skills.map((skill,i)=>{
+    const a = n>1 ? domain.angle-spread/2+(i/(n-1))*spread : domain.angle;
+    const r = SR;
+    return {x:dp.x+r*Math.cos(toRad(a)), y:dp.y+r*Math.sin(toRad(a)), ...skill};
+  });
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   INIT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function init() {
+  W  = shell.clientWidth;
+  H  = Math.max(620, Math.min(820, window.innerHeight-200));
+  CX = W/2; CY = H/2;
+  const dim = Math.min(W,H);
+  DR = Math.min(280, dim*0.38);
+  SR = Math.min(270, dim*0.37);
+  CR = Math.min(68,  dim*0.10);
+  NR = Math.min(54,  dim*0.076);
+
+  activeId=null; activeSubPt=null; isPanning=false; panX=0; panY=0;
+  d3.select('#kg').selectAll('*').remove();
+  svg = d3.select('#kg').attr('width',W).attr('height',H);
+
+  buildDefs();
+  buildGraph();
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DEFS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function buildDefs() {
+  const defs = svg.append('defs');
+
+  /* Filters */
+  function makeGlow(id, sd, x='-70%', w='240%') {
+    const f = defs.append('filter').attr('id',id)
+      .attr('x',x).attr('y',x).attr('width',w).attr('height',w);
+    f.append('feGaussianBlur').attr('stdDeviation',sd).attr('result','b');
+    const m = f.append('feMerge');
+    m.append('feMergeNode').attr('in','b');
+    m.append('feMergeNode').attr('in','SourceGraphic');
+  }
+  makeGlow('glow',    6,  '-70%', '240%');
+  makeGlow('glow-lg', 14, '-100%','300%');
+  makeGlow('glow-xl', 22, '-130%','360%');
+
+  /* Pill shadow */
+  const sf = defs.append('filter').attr('id','pill-shadow')
+    .attr('x','-20%').attr('y','-40%').attr('width','140%').attr('height','180%');
+  sf.append('feDropShadow').attr('dx',0).attr('dy',1).attr('stdDeviation',3)
+    .attr('flood-color','#000').attr('flood-opacity',0.65);
+
+  /* Circular clip for skill images */
+  const clipCircle = defs.append('clipPath').attr('id','circle-clip');
+  clipCircle.append('circle').attr('cx',0).attr('cy',0).attr('r',30);
+
+  const clipSubCircle = defs.append('clipPath').attr('id','sub-circle-clip');
+  clipSubCircle.append('circle').attr('cx',0).attr('cy',0).attr('r',22);
+
+  /* CPU chip border — diagonal multi-colour gradient */
+  const cbg = defs.append('linearGradient').attr('id','chip-border')
+    .attr('x1','0%').attr('y1','0%').attr('x2','100%').attr('y2','100%');
+  cbg.append('stop').attr('offset','0%')  .attr('stop-color', CPU.purple);
+  cbg.append('stop').attr('offset','35%') .attr('stop-color', CPU.cyan);
+  cbg.append('stop').attr('offset','68%') .attr('stop-color', CPU.orange);
+  cbg.append('stop').attr('offset','100%').attr('stop-color', CPU.purple);
+
+  /* CPU chip face gradient */
+  const cfg = defs.append('radialGradient').attr('id','chip-face')
+    .attr('cx','40%').attr('cy','35%').attr('r','60%');
+  cfg.append('stop').attr('offset','0%')  .attr('stop-color','#101030');
+  cfg.append('stop').attr('offset','100%').attr('stop-color', CPU.face);
+
+  /* Per-domain radial gradients */
+  DOMAINS.forEach(d => {
+    const g = defs.append('radialGradient').attr('id',`grad-${d.id}`)
+      .attr('cx','40%').attr('cy','35%').attr('r','60%');
+    g.append('stop').attr('offset','0%')  .attr('stop-color',d.color).attr('stop-opacity',0.32);
+    g.append('stop').attr('offset','100%').attr('stop-color',d.color).attr('stop-opacity',0.04);
+  });
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BUILD GRAPH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function buildGraph() {
+  const pan = svg.append('g').attr('id','g-pan');
+  pan.append('g').attr('class','lyr-bl');
+  pan.append('g').attr('class','lyr-sl');
+  pan.append('g').attr('class','lyr-dn');
+  pan.append('g').attr('class','lyr-sn');
+  pan.append('g').attr('class','lyr-cn');
+  buildBaseLinks();
+  buildDomainNodes();
+  buildCenterChip();
+}
+
+/* ── Base links — CPU-trace style ───────────────────────────── */
+function buildBaseLinks() {
+  DOMAINS.forEach(d => {
+    const dp  = dPos(d.angle);
+    const pts = route45(CX, CY, dp.x, dp.y);
+    const pStr = ptsToD(pts);
+
+    /* Atmospheric bloom */
+    svg.select('.lyr-bl').append('path')
+      .attr('d',pStr).attr('fill','none')
+      .attr('stroke',d.color).attr('stroke-width',14)
+      .attr('stroke-opacity',0.06)
+      .attr('filter','url(#glow-xl)')
+      .attr('stroke-linecap','round').attr('stroke-linejoin','round');
+
+    /* Core glow */
+    svg.select('.lyr-bl').append('path')
+      .attr('class',`bl-glow bl-glow-${d.id}`)
+      .attr('d',pStr).attr('fill','none')
+      .attr('stroke',d.color).attr('stroke-width',4.5)
+      .attr('stroke-opacity',0.14)
+      .attr('filter','url(#glow)')
+      .attr('stroke-linecap','round').attr('stroke-linejoin','round');
+
+    /* Solid trace */
+    svg.select('.lyr-bl').append('path')
+      .attr('class',`bl bl-${d.id}`)
+      .attr('d',pStr).attr('fill','none')
+      .attr('stroke',d.color).attr('stroke-width',2)
+      .attr('stroke-opacity',0.35)
+      .attr('stroke-linecap','round').attr('stroke-linejoin','round');
+
+    /* Bright centre line */
+    svg.select('.lyr-bl').append('path')
+      .attr('d',pStr).attr('fill','none')
+      .attr('stroke','#FFFFFF').attr('stroke-width',0.6)
+      .attr('stroke-opacity',0.14)
+      .attr('stroke-linecap','round').attr('stroke-linejoin','round');
+
+    /* Animated signal dash */
+    svg.select('.lyr-bl').append('path')
+      .attr('class','link-pulse')
+      .attr('d',pStr).attr('fill','none')
+      .attr('stroke',d.color).attr('stroke-width',2.2)
+      .attr('stroke-opacity',0.28)
+      .attr('stroke-dasharray','9 18')
+      .attr('stroke-linecap','round').attr('stroke-linejoin','round');
+
+    /* Corner via */
+    if (pts.length===3) {
+      svg.select('.lyr-bl').append('circle')
+        .attr('cx',pts[1].x).attr('cy',pts[1].y).attr('r',5)
+        .attr('fill','none').attr('stroke',d.color)
+        .attr('stroke-width',1.2).attr('stroke-opacity',0.35);
+      svg.select('.lyr-bl').append('circle')
+        .attr('cx',pts[1].x).attr('cy',pts[1].y).attr('r',2)
+        .attr('fill',d.color).attr('opacity',0.45);
+    }
+  });
+}
+
+/* ── Domain nodes — enhanced hex ───────────────────────────── */
+function buildDomainNodes() {
+  DOMAINS.forEach(d => {
+    const p = dPos(d.angle);
+    const g = svg.select('.lyr-dn').append('g')
+      .attr('class',`dn dn-${d.id}`)
+      .attr('transform',`translate(${p.x},${p.y})`)
+      .style('cursor','pointer')
+      .on('click', ev => {
+        ev.stopPropagation();
+        if (activeId===d.id) collapse(); else onEnter(d);
+      });
+
+    const dw = NR * 1.7;
+
+    /* Outer dashed ring (slow rotation via CSS) */
+    g.append('path').attr('class','d-ring')
+      .attr('d', chipPath(dw+22, dw+22))
+      .attr('fill','none')
+      .attr('stroke',d.color).attr('stroke-width',0.8)
+      .attr('stroke-opacity',0.18).attr('stroke-dasharray','4,9');
+
+    /* Second ring */
+    g.append('path')
+      .attr('d', chipPath(dw+10, dw+10))
+      .attr('fill','none')
+      .attr('stroke',d.color).attr('stroke-width',0.5)
+      .attr('stroke-opacity',0.10);
+
+    /* Glow fill */
+    g.append('path').attr('class','d-glow')
+      .attr('d', chipPath(dw+5, dw+5))
+      .attr('fill',`url(#grad-${d.id})`)
+      .attr('opacity',1)
+      .attr('filter','url(#glow)');
+
+    /* Main square body */
+    g.append('path').attr('class','d-main')
+      .attr('d', chipPath(dw, dw))
+      .attr('fill','#03060A')
+      .attr('stroke',d.color).attr('stroke-width',2);
+
+    /* Corner accent dots */
+    [[-dw/2+4, -dw/2+4], [dw/2-4, -dw/2+4], [-dw/2+4, dw/2-4], [dw/2-4, dw/2-4]].forEach(([cx,cy]) => {
+      g.append('circle')
+        .attr('cx',cx).attr('cy',cy)
+        .attr('r',1.5).attr('fill',d.color).attr('opacity',0.45);
+    });
+
+
+
+    /* Component ref */
+    g.append('text').attr('text-anchor','middle')
+      .attr('y',-NR+13).attr('dy','0.35em')
+      .attr('fill',d.color)
+      .attr('font-family',"'JetBrains Mono',monospace")
+      .attr('font-size','7px').attr('opacity',0.48)
+      .attr('pointer-events','none').text(d.ref);
+
+    /* Domain name */
+    const fs = Math.max(9.5, NR*0.24);
+    d.lines.forEach((line,li)=>{
+      const off = d.lines.length>1 ? (li-(d.lines.length-1)/2)*(fs+4) : 0;
+      g.append('text').attr('text-anchor','middle')
+        .attr('y',off).attr('dy','0.35em')
+        .attr('fill',d.color)
+        .attr('font-family',"'JetBrains Mono',monospace")
+        .attr('font-weight','700').attr('font-size',fs+'px')
+        .attr('pointer-events','none').text(line);
+    });
+  });
+}
+
+/* ── Centre CPU chip ─────────────────────────────────────────── */
+function buildCenterChip() {
+  const chipW = CR*2.8, chipH = CR*2.8;
+
+  const cg = svg.select('.lyr-cn').append('g')
+    .attr('transform',`translate(${CX},${CY})`)
+    .style('cursor','pointer')
+    .on('mouseenter',()=>{ if(activeId) collapse(); })
+    .on('click',ev=>{ ev.stopPropagation(); if(activeId) collapse(); });
+
+  /* ── Multi-colour atmospheric glow (like CPU reference) ── */
+  // Purple outer
+  cg.append('path').attr('class','chip-atm')
+    .attr('d', chipPath(chipW+72, chipH+72))
+    .attr('fill', CPU.purple).attr('opacity',0.13)
+    .attr('filter','url(#glow-xl)');
+
+  // Cyan mid
+  cg.append('path').attr('class','chip-atm')
+    .attr('d', chipPath(chipW+44, chipH+44))
+    .attr('fill', CPU.cyan).attr('opacity',0.14)
+    .attr('filter','url(#glow-lg)');
+
+  // Orange inner
+  cg.append('path').attr('class','chip-atm')
+    .attr('d', chipPath(chipW+20, chipH+20))
+    .attr('fill', CPU.orange).attr('opacity',0.10)
+    .attr('filter','url(#glow)');
+
+  /* ── Chip body ── */
+  // Outer chip edge (colour gradient border)
+  cg.append('path')
+    .attr('d', chipPath(chipW+3, chipH+3))
+    .attr('fill','none')
+    .attr('stroke','url(#chip-border)').attr('stroke-width',3.5);
+
+  // Main chip face
+  cg.append('path')
+    .attr('d', chipPath(chipW, chipH))
+    .attr('fill','url(#chip-face)')
+    .attr('stroke','url(#chip-border)').attr('stroke-width',2);
+
+  // Inner inset line (chip package recess)
+  cg.append('path')
+    .attr('d', chipPath(chipW-14, chipH-12))
+    .attr('fill','none')
+    .attr('stroke','#1E1E42').attr('stroke-width',1);
+
+  /* ── IC die grid ── */
+  const gx0=-chipW/2+16, gy0=-chipH/2+13, gw=chipW-32, gh=chipH-26;
+  const gN=8;
+  for (let i=0;i<=gN;i++) {
+    cg.append('line')
+      .attr('x1',gx0).attr('y1',gy0+i*gh/gN).attr('x2',gx0+gw).attr('y2',gy0+i*gh/gN)
+      .attr('stroke',CPU.cyan).attr('stroke-width',0.30).attr('stroke-opacity',0.14);
+    cg.append('line')
+      .attr('x1',gx0+i*gw/gN).attr('y1',gy0).attr('x2',gx0+i*gw/gN).attr('y2',gy0+gh)
+      .attr('stroke',CPU.cyan).attr('stroke-width',0.30).attr('stroke-opacity',0.14);
+  }
+
+  // Straight crosshair
+  [[gx0+gw/2,gy0,gx0+gw/2,gy0+gh],[gx0,gy0+gh/2,gx0+gw,gy0+gh/2]].forEach(([x1,y1,x2,y2])=>{
+    cg.append('line')
+      .attr('x1',x1).attr('y1',y1).attr('x2',x2).attr('y2',y2)
+      .attr('stroke',CPU.cyan).attr('stroke-width',0.4).attr('stroke-opacity',0.2);
+  });
+
+  /* ── Corner pads (IC die bond pads) ── */
+  [[gx0,gy0],[gx0+gw,gy0],[gx0,gy0+gh],[gx0+gw,gy0+gh]].forEach(([cx,cy])=>{
+    cg.append('rect')
+      .attr('x',cx-4).attr('y',cy-4).attr('width',8).attr('height',8)
+      .attr('fill', CPU.cyan).attr('opacity',0.30);
+    cg.append('rect')
+      .attr('x',cx-2).attr('y',cy-2).attr('width',4).attr('height',4)
+      .attr('fill', CPU.cyan).attr('opacity',0.60);
+  });
+
+  /* ── Scanning beam (faint) ── */
+  const scanLine = cg.append('line')
+    .attr('x1',gx0).attr('x2',gx0+gw)
+    .attr('stroke', CPU.cyan).attr('stroke-width',1.0).attr('stroke-opacity',0.15);
+  const scanGlow = cg.append('line')
+    .attr('x1',gx0).attr('x2',gx0+gw)
+    .attr('stroke', CPU.cyan).attr('stroke-width',6).attr('stroke-opacity',0.04)
+    .attr('filter','url(#glow)');
+
+  (function sweep() {
+    [scanLine,scanGlow].forEach(el=>el.attr('y1',gy0).attr('y2',gy0));
+    scanLine.transition().duration(2800).ease(d3.easeLinear)
+      .attr('y1',gy0+gh).attr('y2',gy0+gh).on('end',sweep);
+    scanGlow.transition().duration(2800).ease(d3.easeLinear)
+      .attr('y1',gy0+gh).attr('y2',gy0+gh);
+  })();
+
+  /* ── IC pins on all 4 sides ── */
+  const pinN=5, pinStep=chipH/(pinN+1), pinLen=12;
+  for (let pi=0;pi<pinN;pi++) {
+    const py=-chipH/2+(pi+1)*pinStep;
+    const px=-chipW/2+(pi+1)*pinStep;
+    // left
+    cg.append('line')
+      .attr('x1',-chipW/2).attr('y1',py).attr('x2',-chipW/2-pinLen).attr('y2',py)
+      .attr('stroke', CPU.purple).attr('stroke-width',1.5).attr('stroke-opacity',0.55);
+    // right
+    cg.append('line')
+      .attr('x1',chipW/2).attr('y1',py).attr('x2',chipW/2+pinLen).attr('y2',py)
+      .attr('stroke', CPU.orange).attr('stroke-width',1.5).attr('stroke-opacity',0.55);
+    // top
+    cg.append('line')
+      .attr('x1',px).attr('y1',-chipH/2).attr('x2',px).attr('y2',-chipH/2-pinLen)
+      .attr('stroke', CPU.cyan).attr('stroke-width',1.5).attr('stroke-opacity',0.55);
+    // bottom
+    cg.append('line')
+      .attr('x1',px).attr('y1',chipH/2).attr('x2',px).attr('y2',chipH/2+pinLen)
+      .attr('stroke', '#3FBF6B').attr('stroke-width',1.5).attr('stroke-opacity',0.55);
+  }
+
+  /* ── Pin-1 notch ── */
+  cg.append('circle')
+    .attr('cx',-chipW/2+8).attr('cy',-chipH/2+8).attr('r',3)
+    .attr('fill','none').attr('stroke',CPU.cyan)
+    .attr('stroke-width',1).attr('stroke-opacity',0.65);
+
+  /* ── SKILLS label (styled like CPU logo) ── */
+  cg.append('text').attr('text-anchor','middle').attr('dy','0.1em')
+    .attr('fill', '#FFFFFF')
+    .attr('font-family',"'Space Grotesk',sans-serif")
+    .attr('font-weight','700')
+    .attr('font-size', Math.max(16,CR*0.45)+'px')
+    .attr('letter-spacing','0.05em')
+    .text('SKILLS');
+
+  /* ── AI CORE sub-label ── */
+  cg.append('text').attr('text-anchor','middle').attr('dy','3.2em')
+    .attr('fill', CPU.text)
+    .attr('font-family',"'JetBrains Mono',monospace")
+    .attr('font-size', Math.max(6,CR*0.12)+'px')
+    .attr('letter-spacing','0.13em').attr('opacity',0.6)
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   EXPAND DOMAIN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function onEnter(domain) {
+  if (activeId===domain.id) return;
+  if (activeId&&activeId!==domain.id) clearSkills(true);
+  activeId=domain.id;
+  lastEnterTime = Date.now();
+
+
+  const dp=dPos(domain.angle);
+  const tx=CX-dp.x, ty=CY-dp.y;
+  isPanning=true; panX=tx; panY=ty;
+  svg.select('#g-pan')
+    .transition('pan').duration(420).ease(d3.easeCubicInOut)
+    .attr('transform',`translate(${tx},${ty})`)
+    .on('end',()=>{ isPanning=false; });
+
+  DOMAINS.forEach(d=>{
+    const active=d.id===domain.id;
+    svg.select(`.dn-${d.id}`).transition('dim').duration(260)
+      .style('opacity', active?1:0.12);
+    svg.select(`.bl-${d.id}`).transition('dim').duration(260)
+      .attr('stroke-opacity', active?0.70:0.03);
+    svg.select(`.bl-glow-${d.id}`).transition('dim').duration(260)
+      .attr('stroke-opacity', active?0.22:0.01);
+  });
+
+  svg.select(`.dn-${domain.id} .d-main`)
+    .transition().duration(220).attr('transform','scale(1.14)').attr('stroke-width',2.5);
+  svg.select(`.dn-${domain.id} .d-glow`)
+    .transition().duration(220).attr('transform','scale(1.14)').attr('opacity',1.0);
+
+  const pts=skillPositions(domain);
+  const PH=28;
+
+  pts.forEach((pt,i)=>{
+    // Straight lines instead of 45-degree routing to avoid overlapping
+    const skPts=[{x:dp.x, y:dp.y}, {x:pt.x, y:pt.y}];
+    const skStr=ptsToD(skPts);
+
+    // Glow trace (draw via dashoffset)
+    const glowEl=svg.select('.lyr-sl').append('path')
+      .attr('class',`sl sl-glow sl-glow-${domain.id}`)
+      .attr('d',skStr).attr('fill','none')
+      .attr('stroke',domain.color).attr('stroke-width',6)
+      .attr('stroke-opacity',0.14)
+      .attr('stroke-linecap','round').attr('stroke-linejoin','round');
+    const gl=glowEl.node().getTotalLength();
+    glowEl.attr('stroke-dasharray',gl).attr('stroke-dashoffset',gl)
+      .transition().delay(i*36).duration(330).ease(d3.easeLinear)
+      .attr('stroke-dashoffset',0);
+
+    // Main trace
+    const trEl=svg.select('.lyr-sl').append('path')
+      .attr('class',`sl sl-${domain.id}`)
+      .attr('d',skStr).attr('fill','none')
+      .attr('stroke',domain.color).attr('stroke-width',1.6)
+      .attr('stroke-opacity',0.65)
+      .attr('stroke-linecap','round').attr('stroke-linejoin','round');
+    const tl=trEl.node().getTotalLength();
+    trEl.attr('stroke-dasharray',tl).attr('stroke-dashoffset',tl)
+      .transition().delay(i*36).duration(350).ease(d3.easeLinear)
+      .attr('stroke-dashoffset',0);
+
+    /* ── Skill node ── */
+    const sn=svg.select('.lyr-sn').append('g')
+      .attr('class',`sn sn-${domain.id}`)
+      .attr('transform',`translate(${dp.x},${dp.y})`)
+      .datum(pt)
+      .style('opacity',0);
+
+    if (pt.icon) {
+      const CRAD = 32;
+      
+      // Glow halo
+      sn.append('circle')
+        .attr('cx',0).attr('cy',0).attr('r',CRAD+6)
+        .attr('fill',domain.color)
+        .attr('opacity',0.12).attr('filter','url(#glow)');
+
+      // Body
+      sn.append('circle')
+        .attr('cx',0).attr('cy',0).attr('r',CRAD)
+        .attr('fill','#030609')
+        .attr('stroke',domain.color).attr('stroke-width',1.5)
+        .attr('stroke-opacity',0.90).attr('filter','url(#pill-shadow)');
+        
+      // Image (clipped to circle)
+      const isEmbedded = domain.id === 'embedded';
+      const imgSize = isEmbedded ? CRAD*2 : CRAD*1.3;
+      const imgOffset = -imgSize/2;
+      sn.append('image')
+        .attr('x',imgOffset).attr('y',imgOffset)
+        .attr('width',imgSize).attr('height',imgSize)
+        .attr('href', pt.icon)
+        .attr('preserveAspectRatio','xMidYMid slice')
+        .attr('clip-path','url(#circle-clip)');
+        
+      // Label below
+      sn.append('text').attr('text-anchor','middle').attr('x',0).attr('y',CRAD+16)
+        .attr('fill','#C8DDE0')
+        .attr('font-family',"'JetBrains Mono',monospace")
+        .attr('font-size','10px').attr('letter-spacing','0.015em')
+        .text(pt.label);
+
+
+      // Add hover and click listeners for the subSkills division
+      if (pt.subSkills) {
+        sn.style('cursor', 'pointer')
+          .on('mouseenter', ev => {
+            if (isPanning || Date.now() - lastEnterTime < 800) return;
+            ev.stopPropagation();
+            expandSub(pt, domain);
+          })
+          .on('click', ev => {
+            ev.stopPropagation();
+            expandSub(pt, domain);
+          });
+      }
+    } else {
+      const PW=Math.max(80,pt.label.length*7.0+34);
+
+      // Glow halo
+      sn.append('rect')
+        .attr('x',-PW/2-6).attr('y',-PH/2-5)
+        .attr('width',PW+12).attr('height',PH+10)
+        .attr('rx',4).attr('fill',domain.color)
+        .attr('opacity',0.12).attr('filter','url(#glow)');
+
+      // Body
+      sn.append('rect')
+        .attr('x',-PW/2).attr('y',-PH/2)
+        .attr('width',PW).attr('height',PH)
+        .attr('rx',3).attr('fill','#030609')
+        .attr('stroke',domain.color).attr('stroke-width',1.3)
+        .attr('stroke-opacity',0.90).attr('filter','url(#pill-shadow)');
+
+      // LED indicator (glowing dot)
+      sn.append('circle').attr('cx',-PW/2+10).attr('cy',0).attr('r',5)
+        .attr('fill',domain.color).attr('filter','url(#glow)').attr('opacity',0.35);
+      sn.append('circle').attr('cx',-PW/2+10).attr('cy',0).attr('r',3)
+        .attr('fill',domain.color).attr('opacity',0.88);
+
+      // Separator
+      sn.append('line')
+        .attr('x1',-PW/2+18).attr('y1',-PH/2+4)
+        .attr('x2',-PW/2+18).attr('y2', PH/2-4)
+        .attr('stroke',domain.color).attr('stroke-width',0.7).attr('stroke-opacity',0.30);
+
+      // Pin stub
+      sn.append('line')
+        .attr('x1',-PW/2).attr('y1',0)
+        .attr('x2',-PW/2-8).attr('y2',0)
+        .attr('stroke',domain.color).attr('stroke-width',1.5).attr('stroke-opacity',0.55);
+
+      // Label
+      sn.append('text').attr('text-anchor','middle').attr('x',7).attr('dy','0.35em')
+        .attr('fill','#C8DDE0')
+        .attr('font-family',"'JetBrains Mono',monospace")
+        .attr('font-size','10.5px').attr('letter-spacing','0.015em')
+        .text(pt.label);
+    }
+
+    // Spring in
+    sn.transition().delay(80+i*60).duration(380)
+      .ease(d3.easeBackOut.overshoot(1.1))
+      .attr('transform',`translate(${pt.x},${pt.y})`)
+      .style('opacity',1);
+  });
+}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SUB-SKILLS EXPANSION & RECENETER
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function expandSub(pt, domain) {
+  if (activeSubPt && activeSubPt.label === pt.label) return;
+  if (activeSubPt) collapseSub();
+
+  activeSubPt = pt;
+
+  // Pan viewport to move this microcontroller node to the center
+  const tx = CX - pt.x;
+  const ty = CY - pt.y;
+  isPanning = true; panX = tx; panY = ty;
+
+  svg.select('#g-pan')
+    .transition('pan').duration(420).ease(d3.easeCubicInOut)
+    .attr('transform', `translate(${tx},${ty})`)
+    .on('end', () => { isPanning = false; });
+
+  // Dim other skill nodes
+  svg.selectAll('.sn').transition('sub-dim').duration(220)
+    .style('opacity', d => d && d.label === pt.label ? 1 : 0.08);
+  
+  // Dim traces
+  svg.selectAll('.sl').transition('sub-dim').duration(220)
+    .attr('stroke-opacity', 0.05);
+
+  // Expand Arduino / Espressif sub-skills
+  const parentAngle = Math.atan2(pt.y - dPos(domain.angle).y, pt.x - dPos(domain.angle).x);
+  const snLen = pt.subSkills.length;
+
+  pt.subSkills.forEach((sub, si) => {
+    // Spaced out with 130px distance
+    // Fan sub-skills evenly; if only one, place it straight out along parentAngle
+    const subAngle = snLen === 1
+      ? parentAngle
+      : parentAngle - toRad(24) + (si / (snLen - 1)) * toRad(48);
+    const subX = pt.x + 130 * Math.cos(subAngle);
+    const subY = pt.y + 130 * Math.sin(subAngle);
+
+    // Connecting lines
+    const subLines = [{x: pt.x, y: pt.y}, {x: subX, y: subY}];
+    const subStr = ptsToD(subLines);
+
+    // Sub-trace glow
+    const subGlow = svg.select('.lyr-sl').append('path')
+      .attr('class', `sub-sl sl-glow sl-glow-${domain.id}`)
+      .attr('d', subStr).attr('fill', 'none')
+      .attr('stroke', domain.color).attr('stroke-width', 4)
+      .attr('stroke-opacity', 0.08)
+      .attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+    const sgl = subGlow.node().getTotalLength();
+    subGlow.attr('stroke-dasharray', sgl).attr('stroke-dashoffset', sgl)
+      .transition().duration(280).ease(d3.easeLinear)
+      .attr('stroke-dashoffset', 0);
+
+    // Sub-trace main
+    const subTr = svg.select('.lyr-sl').append('path')
+      .attr('class', `sub-sl sl-${domain.id}`)
+      .attr('d', subStr).attr('fill', 'none')
+      .attr('stroke', domain.color).attr('stroke-width', 1.2)
+      .attr('stroke-opacity', 0.45)
+      .attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+    const stl = subTr.node().getTotalLength();
+    subTr.attr('stroke-dasharray', stl).attr('stroke-dashoffset', stl)
+      .transition().duration(300).ease(d3.easeLinear)
+      .attr('stroke-dashoffset', 0);
+
+    // Sub-skill node group
+    const sNode = svg.select('.lyr-sn').append('g')
+      .attr('class', `sub-sn sn-${domain.id}`)
+      .attr('transform', `translate(${pt.x},${pt.y})`)
+      .style('opacity', 0);
+
+    const SCRAD = 22;
+
+    sNode.append('circle')
+      .attr('cx', 0).attr('cy', 0).attr('r', SCRAD + 4)
+      .attr('fill', domain.color)
+      .attr('opacity', 0.10).attr('filter', 'url(#glow)');
+
+    sNode.append('circle')
+      .attr('cx', 0).attr('cy', 0).attr('r', SCRAD)
+      .attr('fill', '#030609')
+      .attr('stroke', domain.color).attr('stroke-width', 1.2)
+      .attr('stroke-opacity', 0.85).attr('filter', 'url(#pill-shadow)');
+
+    sNode.append('image')
+      .attr('x', -SCRAD).attr('y', -SCRAD)
+      .attr('width', SCRAD * 2).attr('height', SCRAD * 2)
+      .attr('href', sub.icon)
+      .attr('preserveAspectRatio', 'xMidYMid slice')
+      .attr('clip-path', 'url(#sub-circle-clip)');
+
+    sNode.append('text').attr('text-anchor', 'middle').attr('x', 0).attr('y', SCRAD + 13)
+      .attr('fill', '#C8DDE0')
+      .attr('font-family', "'JetBrains Mono',monospace")
+      .attr('font-size', '8.5px').attr('letter-spacing', '0.01em')
+      .text(sub.label);
+
+    sNode.transition().duration(320)
+      .ease(d3.easeBackOut.overshoot(1.05))
+      .attr('transform', `translate(${subX},${subY})`)
+      .style('opacity', 1);
+  });
+}
+
+function collapseSub() {
+  if (!activeSubPt) return;
+  activeSubPt = null;
+
+  // Recenter active domain
+  const domain = DOMAINS.find(d => d.id === activeId);
+  if (domain) {
+    const dp = dPos(domain.angle);
+    const tx = CX - dp.x;
+    const ty = CY - dp.y;
+    isPanning = true; panX = tx; panY = ty;
+    svg.select('#g-pan')
+      .transition('pan').duration(380).ease(d3.easeCubicInOut)
+      .attr('transform', `translate(${tx},${ty})`)
+      .on('end', () => { isPanning = false; });
+  }
+
+  // Restore parent skills opacity
+  svg.selectAll('.sn').transition('sub-dim').duration(220)
+    .style('opacity', 1);
+  svg.selectAll('.sl:not(.sl-glow)').transition('sub-dim').duration(220)
+    .attr('stroke-opacity', 0.65);
+  svg.selectAll('.sl.sl-glow').transition('sub-dim').duration(220)
+    .attr('stroke-opacity', 0.14);
+
+  // Animate away and remove sub-skills and sub-lines
+  svg.selectAll('.sub-sn').transition().duration(200)
+    .style('opacity', 0).on('end', function() { d3.select(this).remove(); });
+  svg.selectAll('.sub-sl').transition().duration(200)
+    .attr('stroke-opacity', 0).on('end', function() { d3.select(this).remove(); });
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   COLLAPSE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+function clearSkills(instant){
+  activeSubPt = null;
+  if (instant){
+    svg.selectAll('.sn').interrupt().remove();
+    svg.selectAll('.sl').interrupt().remove();
+    svg.selectAll('.sub-sn').interrupt().remove();
+    svg.selectAll('.sub-sl').interrupt().remove();
+  } else {
+    svg.selectAll('.sn').interrupt()
+      .transition().duration(210).ease(d3.easeCubicIn)
+      .style('opacity',0).on('end',function(){d3.select(this).remove();});
+    svg.selectAll('.sl').interrupt()
+      .transition().duration(200)
+      .attr('stroke-opacity',0).on('end',function(){d3.select(this).remove();});
+    svg.selectAll('.sub-sn').interrupt()
+      .transition().duration(200)
+      .style('opacity',0).on('end',function(){d3.select(this).remove();});
+    svg.selectAll('.sub-sl').interrupt()
+      .transition().duration(200)
+      .attr('stroke-opacity',0).on('end',function(){d3.select(this).remove();});
+  }
+}
+
+function collapse(){
+  if (!activeId) return;
+  activeId=null; activeSubPt=null;
+
+  isPanning=true; panX=0; panY=0;
+  svg.select('#g-pan')
+    .transition('pan').duration(380).ease(d3.easeCubicInOut)
+    .attr('transform','translate(0,0)')
+    .on('end',()=>{ isPanning=false; });
+  DOMAINS.forEach(d=>{
+    svg.select(`.dn-${d.id}`).transition('dim').duration(280).style('opacity',1);
+    svg.select(`.bl-${d.id}`).transition('dim').duration(280).attr('stroke-opacity',0.35);
+    svg.select(`.bl-glow-${d.id}`).transition('dim').duration(280).attr('stroke-opacity',0.14);
+    svg.select(`.dn-${d.id} .d-main`)
+      .transition().duration(220).attr('transform','scale(1)').attr('stroke-width',2);
+    svg.select(`.dn-${d.id} .d-glow`)
+      .transition().duration(220).attr('transform','scale(1)').attr('opacity',1);
+  });
+  clearSkills(false);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   EVENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+let rt;
+window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(init,160); });
+document.addEventListener('click',ev=>{ if(!ev.target.closest('.graph-shell')) collapse(); });
+
+shell.addEventListener('mousemove',ev=>{
+  if (isPanning) return;
+  const rect=svg.node().getBoundingClientRect();
+  const mx=ev.clientX-rect.left, my=ev.clientY-rect.top;
+  
+  for (const d of DOMAINS){
+    const lp=dPos(d.angle);
+    if (Math.hypot(mx-(lp.x+panX),my-(lp.y+panY))<=NR+26){
+      if (activeId!==d.id) {
+        onEnter(d);
+      } else if (activeSubPt) {
+        collapseSub();
+      }
+      return;
+    }
+  }
+  
+  if (Math.hypot(mx-(CX+panX),my-(CY+panY))<=CR+22&&activeId) {
+    collapse();
+    return;
+  }
+
+  if (activeId) {
+    if (activeSubPt) {
+      // Coordinates inside #g-pan system (without panX/panY translation)
+      const px = mx - panX;
+      const py = my - panY;
+      const distToParent = Math.hypot(px - activeSubPt.x, py - activeSubPt.y);
+      let distToSub = 9999;
+      
+      const domain = DOMAINS.find(d => d.id === activeId);
+      const parentAngle = Math.atan2(activeSubPt.y - dPos(domain.angle).y, activeSubPt.x - dPos(domain.angle).x);
+      const snLen = activeSubPt.subSkills.length;
+      activeSubPt.subSkills.forEach((sub, si) => {
+        const subAngle = parentAngle - toRad(24) + (si / (snLen - 1)) * toRad(48);
+        const subX = activeSubPt.x + 130 * Math.cos(subAngle);
+        const subY = activeSubPt.y + 130 * Math.sin(subAngle);
+        const d = Math.hypot(px - subX, py - subY);
+        if (d < distToSub) distToSub = d;
+      });
+
+      // Collapse the subSkills subdivision if pointer moves away from parent or children
+      if (distToParent > 160 && distToSub > 140) {
+        collapseSub();
+      }
+    } else {
+      // Active domain is at (CX, CY). Skills are at radius SR.
+      // If pointer moves far past the skills, collapse.
+      if (Math.hypot(mx-CX, my-CY) > SR + 140) {
+        collapse();
+      }
+    }
+  }
+});
+
+shell.addEventListener('mouseleave', () => {
+  if (activeId) collapse();
+});
+
+init();
+})();
+</script>
+
+<script>
+// Active Nav Link Highlighting + Pixel-perfect scroll on click
+(function() {
+  const navBar = document.querySelector('.sitenav');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('header[id="top"], header[id="projects"], section[id="achievements"], header[id="education"], header[id="skills"]');
+
+  function getNavHeight() {
+    return navBar ? navBar.offsetHeight : 64;
+  }
+
+  // Intercept nav clicks for pixel-perfect scrolling
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (!target) return;
+      const navH = getNavHeight();
+      const targetTop = target.getBoundingClientRect().top + window.pageYOffset - navH;
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    });
+  });
+
+  // Scroll-spy: highlight active nav link
+  window.addEventListener('scroll', () => {
+    const navH = getNavHeight();
+    let current = '';
+    sections.forEach(sec => {
+      const sectionTop = sec.getBoundingClientRect().top + window.pageYOffset;
+      if (window.pageYOffset >= sectionTop - navH - 100) {
+        current = sec.getAttribute('id');
+      }
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) {
+        a.classList.add('active');
+      }
+    });
+  });
+})();
+</script>
+
+
+<script>
+  // Scroll reveal for timeline items
+  (function(){
+    const items = Array.from(document.querySelectorAll('.timeline-item'));
+    if(!items.length) return;
+
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const el = entry.target;
+          const idx = items.indexOf(el);
+          // stagger delay per item
+          const card = el.querySelector('.project-card');
+          if(card) card.style.transitionDelay = (idx % 6) * 80 + 'ms';
+          el.classList.add('visible');
+          obs.unobserve(el);
+        }
+      });
+    }, { root:null, rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+
+    items.forEach(i=> io.observe(i));
+  })();
+</script>
+
 </body>
 </html>
