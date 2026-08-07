@@ -13,13 +13,17 @@
 
 <nav class="sitenav">
   <div class="nav-inner">
-    <a class="nav-brand" href="#top" class="active">Harsha Vardhan R</a>
-    <div class="nav-links">
-      <a href="#top">Home</a>
-      <a href="#projects">Projects</a>
-      <a href="#achievements">Achievements</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
+    <a class="nav-brand" href="#top">Harsha Vardhan R</a>
+    <!-- Hamburger button: hidden on desktop, shown on mobile -->
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#top" onclick="closeNavMenu()">Home</a>
+      <a href="#projects" onclick="closeNavMenu()">Projects</a>
+      <a href="#achievements" onclick="closeNavMenu()">Achievements</a>
+      <a href="#education" onclick="closeNavMenu()">Education</a>
+      <a href="#skills" onclick="closeNavMenu()">Skills</a>
     </div>
   </div>
 </nav>
@@ -470,7 +474,7 @@
         <div class="cert-card-front">
           <span class="cert-issuer">MathWorks Training Services</span>
           <div class="cert-title">Stateflow Onramp</div>
-          <p>Self-paced training in designing state machines, event-driven logic, transition management, and model-based development for embedded and control systems.</p>
+          <p>Self-paced training in designing state machines, transition management, and model-based development for embedded and control systems.</p>
         </div>
         <div class="cert-card-back">
           <img src="images/Certifications/StateFlow.jpg" alt="Stateflow Onramp Certificate">
@@ -617,6 +621,8 @@
 
   window.addEventListener('scroll', () => {
     if (!wrapper || !strip) return;
+    // MOBILE GUARD: skip horizontal scroll logic on mobile (CSS handles layout)
+    if (window.innerWidth <= 768) return;
     const rect = wrapper.getBoundingClientRect();
     const maxScroll = rect.height - window.innerHeight;
     let scrollPos = -rect.top;
@@ -1640,5 +1646,206 @@ init();
   })();
 </script>
 
+
+<script id="mobile-patch">
+(function() {
+  // ── 1. Mobile detection & body class ──
+  function isMobile() { return window.innerWidth <= 768; }
+
+  function applyMode() {
+    if (isMobile()) {
+      document.body.classList.add('mobile-mode');
+      setupMobileAchievements();
+    } else {
+      document.body.classList.remove('mobile-mode');
+      removeMobileWave();
+    }
+  }
+
+  window.addEventListener('resize', applyMode);
+  // Run on load after everything is ready
+  window.addEventListener('load', applyMode);
+
+  // ── 2. Mobile Achievements Vertical Wave ──
+  let mobileWaveSvg = null;
+  let mobileAnimFrame = null;
+
+  function removeMobileWave() {
+    if (mobileWaveSvg) { mobileWaveSvg.remove(); mobileWaveSvg = null; }
+    if (mobileAnimFrame) { cancelAnimationFrame(mobileAnimFrame); mobileAnimFrame = null; }
+  }
+
+  function setupMobileAchievements() {
+    const section = document.getElementById('achievements');
+    if (!section) return;
+
+    // Only create the wave once
+    if (!document.getElementById('mobile-ach-wave')) {
+      mobileWaveSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      mobileWaveSvg.id = 'mobile-ach-wave';
+      section.style.position = 'relative';
+      section.insertBefore(mobileWaveSvg, section.firstChild);
+    } else {
+      mobileWaveSvg = document.getElementById('mobile-ach-wave');
+    }
+
+    drawMobileWave();
+    window.addEventListener('scroll', drawMobileWave);
+  }
+
+  function drawMobileWave() {
+    if (!mobileWaveSvg) return;
+    const section = document.getElementById('achievements');
+    if (!section) return;
+
+    const totalH = section.scrollHeight;
+    const W_SVG = 56;
+    mobileWaveSvg.setAttribute('viewBox', '0 0 ' + W_SVG + ' ' + totalH);
+    mobileWaveSvg.setAttribute('width', W_SVG);
+    mobileWaveSvg.setAttribute('height', totalH);
+    mobileWaveSvg.style.height = totalH + 'px';
+
+    const AMPLITUDE = 12;
+    const CENTER_X = 28;   // Sits at left within the 56px slide padding-left
+    const WAVELENGTH = 480; // Gentler, longer wave
+
+    // Build path
+    let path = '';
+    for (let y = 0; y <= totalH; y += 4) {
+      const x = CENTER_X + Math.sin(y / WAVELENGTH * 2 * Math.PI) * AMPLITUDE;
+      path += (y === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y;
+    }
+
+    // Scroll progress (0–1) within the section
+    const sectionTop = section.getBoundingClientRect().top + window.pageYOffset;
+    const scrolled   = window.pageYOffset - sectionTop;
+    let progress = scrolled / (totalH - window.innerHeight);
+    progress = Math.max(0, Math.min(1, progress));
+
+    mobileWaveSvg.innerHTML = `
+      <defs>
+        <filter id="mwg" x="-200%" y="-10%" width="500%" height="120%">
+          <feGaussianBlur stdDeviation="4" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Thick glow -->
+      <path d="${path}" fill="none" stroke="rgba(63,191,107,0.07)" stroke-width="22" stroke-linecap="round"/>
+      <!-- Mid glow -->
+      <path d="${path}" fill="none" stroke="rgba(63,191,107,0.28)" stroke-width="3.5" stroke-linecap="round" filter="url(#mwg)"/>
+      <!-- Core line -->
+      <path id="mwc" d="${path}" fill="none" stroke="rgba(63,191,107,0.7)" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Scroll pulse -->
+      <path id="mwp" d="${path}" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-opacity="0.95"/>
+    `;
+
+    // Apply dash-offset for pulse
+    const core  = document.getElementById('mwc');
+    const pulse = document.getElementById('mwp');
+    if (core && pulse) {
+      const len = core.getTotalLength ? core.getTotalLength() : totalH;
+      const trailLen = Math.max(80, totalH * 0.08);
+      pulse.setAttribute('stroke-dasharray', trailLen + ' ' + len);
+      pulse.setAttribute('stroke-dashoffset', (-(progress * len)).toFixed(1));
+    }
+
+    // Position dots at the top of each slide (where the date/meta text is)
+    const slides = section.querySelectorAll('.ach-slide');
+    slides.forEach((slide, i) => {
+      const dotId = 'mwdot-' + i;
+      let dot = document.getElementById(dotId);
+      if (!dot) {
+        dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.id = dotId;
+        dot.setAttribute('r', '7');
+        dot.setAttribute('fill', '#3FBF6B');
+        dot.setAttribute('stroke', '#0B0F0D');
+        dot.setAttribute('stroke-width', '2.5');
+        dot.style.filter = 'drop-shadow(0 0 8px rgba(63,191,107,0.9))';
+        mobileWaveSvg.appendChild(dot);
+      }
+      // Place the dot ~90px into the slide (near the date text line)
+      const dotY = slide.offsetTop + 90;
+      const cx = CENTER_X + Math.sin(dotY / WAVELENGTH * 2 * Math.PI) * AMPLITUDE;
+      dot.setAttribute('cx', cx.toFixed(2));
+      dot.setAttribute('cy', dotY.toFixed(2));
+    });
+  }
+
+  // ── 3. Patch D3 Skills graph on mobile ──
+  // We patch the init() function after the main script runs.
+  window.addEventListener('load', function() {
+    if (!isMobile()) return;
+    const kgShell = document.querySelector('.graph-shell');
+    if (!kgShell) return;
+    kgShell.style.overflowX = 'auto';
+    kgShell.style.overflowY = 'visible';
+    // Re-init D3 with mobile-friendly sizing
+    // The global init() function is available — just override the dimension vars first.
+    if (typeof init === 'function') {
+      // Temporarily override Math.min to force larger minimums for mobile
+      const _origMin = Math.min;
+      Math.min = function(...args) {
+        if (args[0] === 68 && args.length === 2) return _origMin(110, args[1] * 1.5); // CR
+        if (args[0] === 54 && args.length === 2) return _origMin(90, args[1] * 1.4);  // NR
+        if (args[0] === 280 && args.length === 2) return _origMin(320, args[1] * 0.5); // DR
+        if (args[0] === 270 && args.length === 2) return _origMin(300, args[1] * 0.48); // SR
+        return _origMin(...args);
+      };
+      try { init(); } catch(e) {}
+      Math.min = _origMin;
+    }
+  });
+
+})();
+</script>
+
+
+
+<script id="hamburger-js">
+// Hamburger menu — mobile only, desktop completely unaffected
+(function() {
+  'use strict';
+
+  // Helper to close the menu
+  window.closeNavMenu = function() {
+    var links = document.getElementById('navLinks');
+    var btn   = document.getElementById('navHamburger');
+    if (links) links.classList.remove('open');
+    if (btn)   { btn.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var btn   = document.getElementById('navHamburger');
+    var links = document.getElementById('navLinks');
+    var navInner = document.querySelector('.nav-inner');
+    if (!btn || !links) return;
+
+    // Toggle menu on hamburger click
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var isOpen = links.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      btn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Close when clicking anywhere outside nav
+    document.addEventListener('click', function() {
+      window.closeNavMenu();
+    });
+
+    // Stop clicks inside nav-inner from propagating to document
+    if (navInner) {
+      navInner.addEventListener('click', function(e) {
+        e.stopPropagation();
+      });
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
+
+
+

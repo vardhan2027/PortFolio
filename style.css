@@ -876,3 +876,422 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--trace); outline-o
   #skills { padding: 12px 14px 60px; }
   .graph-legend { gap: 14px; }
 }
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE RESPONSIVENESS — only fires via .mobile-mode
+   Applied by JS only on screens ≤ 768px
+   Desktop layout is completely untouched.
+═══════════════════════════════════════════════════ */
+
+/* ── Nav ── */
+@media (max-width: 768px) {
+  .nav-inner { padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
+  .nav-links { gap: 16px; font-size: 0.75rem; }
+}
+
+/* ── Hero ── */
+@media (max-width: 768px) {
+  header.hero { padding: 70px 20px 50px; }
+  .hero-content { flex-direction: column-reverse; gap: 24px; }
+  .hero-image-container { width: min(260px, 75vw); margin: 0 auto; }
+  h1.name { font-size: clamp(2.8rem, 12vw, 4.5rem); }
+  .eyebrow { font-size: 0.78rem; }
+  .contact-row { flex-wrap: wrap; gap: 12px; }
+  .contact-row a { font-size: 0.78rem; }
+}
+
+/* ── Projects Timeline – collapse to single column ── */
+@media (max-width: 768px) {
+  .projects-timeline { padding: 20px 0 40px; }
+  .timeline-line { left: 20px !important; }
+  .timeline-item { width: 100% !important; padding-left: 52px !important; padding-right: 0 !important; }
+  .timeline-item.left,
+  .timeline-item.right { left: 0 !important; text-align: left !important; }
+  .timeline-item.left .project-card,
+  .timeline-item.right .project-card { margin: 0 !important; }
+  .timeline-item.left .timeline-dot,
+  .timeline-item.right .timeline-dot { left: 20px !important; right: auto !important; }
+}
+
+/* ── Grids ── */
+@media (max-width: 768px) {
+  .edu-grid, .cert-grid, .summary-grid { grid-template-columns: 1fr !important; }
+  .cert-card { min-height: 140px; }
+}
+
+/* ── Achievements: Override ONLY inside .mobile-mode ──
+   We use body.mobile-mode so this never activates on desktop,
+   even if someone resizes their window. ── */
+body.mobile-mode .horizontal-scroll-wrapper {
+  height: auto !important;
+  overflow: visible !important;
+}
+body.mobile-mode .sticky-container {
+  position: relative !important;
+  height: auto !important;
+  width: 100% !important;
+  overflow: visible !important;
+}
+body.mobile-mode .ach-scroller {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  cursor: default !important;
+  overflow: visible !important;
+}
+body.mobile-mode .ach-strip {
+  display: block !important;
+  height: auto !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+body.mobile-mode .wave-svg { display: none !important; }
+body.mobile-mode .ach-progress,
+body.mobile-mode .ach-counter,
+body.mobile-mode .scroll-hint { display: none !important; }
+
+/* Mobile slide layout */
+/* Fix: header inside .sticky-container is position:absolute in desktop —
+   override to relative so it flows in the document and doesn't overlap. */
+body.mobile-mode .sticky-container > header.page-head {
+  position: relative !important;
+  padding-top: 60px !important;
+  padding-bottom: 8px !important;
+  padding-left: 64px !important;   /* Push "Achievements" title past the wave (wave x ≈ 28px) */
+  width: 100% !important;
+  z-index: 50 !important;          /* Above wave (z-index 30) so text is never hidden */
+  background: transparent !important;
+}
+
+body.mobile-mode .ach-slide {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 95svh;
+  /* 40px top-padding enough since header is now in-flow */
+  padding: 40px 20px 40px 56px !important;
+  position: relative !important;
+  overflow: hidden !important;    /* ← CRITICAL: prevents images bleeding to next slide */
+  border-bottom: 1px solid rgba(63,191,107,0.12);
+}
+body.mobile-mode .ach-top-text {
+  position: relative !important;
+  z-index: 15 !important;
+  position: relative !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  text-align: left !important;
+  margin-left: 0 !important;   /* slide padding-left already handles indentation */
+  padding-bottom: 6px;
+}
+body.mobile-mode .ach-bottom-text {
+  position: relative !important;
+  z-index: 15 !important;
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  text-align: left !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  padding-top: 4px;
+  padding-right: 12px;
+}
+body.mobile-mode .ach-big-title {
+  font-size: clamp(1.5rem, 6.5vw, 2.2rem);
+  margin-bottom: 10px;
+}
+body.mobile-mode .ach-body {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+body.mobile-mode .ach-vertical-stem,
+body.mobile-mode .ach-dot { display: none !important; }
+
+
+/* Achievements h1 on mobile must never be under the wave */
+body.mobile-mode .sticky-container > header.page-head h1 {
+  font-size: clamp(2rem, 9vw, 3rem) !important;
+  padding-left: 0 !important;
+  position: relative;
+  z-index: 51 !important;
+}
+
+/* Image panel – positioned absolutely within the slide */
+body.mobile-mode .ach-right {
+  position: relative !important;
+  right: auto !important;
+  top: auto !important;
+  width: 100% !important;
+  height: 52vw !important;     /* fixed height so images don't overflow the slide */
+  margin-top: 20px;
+  overflow: hidden !important; /* ← CRITICAL: clips images within this block */
+}
+body.mobile-mode .ach-img-primary {
+  position: absolute !important;
+  width: 57% !important;
+  aspect-ratio: 4/3;
+  left: 3% !important;
+  top: 0 !important;
+  transform: none !important;
+}
+body.mobile-mode .ach-img-secondary {
+  position: absolute !important;
+  width: 40% !important;
+  aspect-ratio: 4/3;
+  left: 55% !important;
+  top: 18% !important;
+  transform: none !important;
+}
+body.mobile-mode .ach-img-primary.portrait {
+  width: 38% !important;
+  aspect-ratio: 3/4;
+  left: 4% !important;
+}
+
+/* ── Mobile Vertical Wave ── */
+body.mobile-mode #mobile-ach-wave {
+  display: block !important;
+  position: absolute;
+  top: 0; left: 0;
+  width: 56px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;       /* Below text (z-index 10+) but above background */
+  overflow: visible;
+}
+#mobile-ach-wave { display: none; }
+
+/* ── Skills graph on mobile ── */
+@media (max-width: 768px) {
+  .graph-shell { overflow-x: auto; }
+  #kg { min-width: 340px; }
+}
+
+/* ---------------------------------------------------
+   HAMBURGER MENU � mobile only, desktop unaffected
+--------------------------------------------------- */
+
+/* Hide hamburger on desktop */
+.nav-hamburger {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* Lock nav-inner to one row: brand left, hamburger right */
+  .nav-inner {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    padding: 14px 16px !important;
+    gap: 0 !important;
+    position: relative;
+  }
+
+  /* Brand always fully visible, no shrink */
+  .nav-brand {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    font-size: 1rem !important;
+    z-index: 2;
+  }
+
+  /* Show hamburger button on mobile */
+  .nav-hamburger {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid rgba(63,191,107,0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    z-index: 2;
+    transition: border-color 0.2s;
+  }
+  .nav-hamburger:hover { border-color: rgba(63,191,107,0.7); }
+  .nav-hamburger span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #3FBF6B;
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+    transform-origin: center;
+  }
+
+  /* Animated X when open */
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Dropdown nav-links � hidden by default on mobile */
+  .nav-links {
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(10, 14, 12, 0.97);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(63,191,107,0.15);
+    border-bottom: 1px solid rgba(63,191,107,0.15);
+    flex-direction: column !important;
+    gap: 0 !important;
+    padding: 8px 0 !important;
+    z-index: 100;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  /* Reveal when open class is toggled by JS */
+  .nav-links.open {
+    display: flex !important;
+  }
+
+  .nav-links a {
+    padding: 14px 24px !important;
+    font-size: 0.9rem !important;
+    border-bottom: 1px solid rgba(63,191,107,0.07);
+    letter-spacing: 0.05em;
+    transition: background 0.15s, color 0.15s;
+    display: block;
+    width: 100%;
+  }
+  .nav-links a:last-child { border-bottom: none; }
+  .nav-links a:hover,
+  .nav-links a.active {
+    background: rgba(63,191,107,0.08);
+    color: #3FBF6B !important;
+    border-color: transparent;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════
+   CREATIVE MOBILE PROJECT CARDS
+═══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* Disable 3D flip entirely on mobile */
+  .project-card {
+    perspective: none !important;
+  }
+  .project-card:hover {
+    transform: none !important;
+  }
+  
+  /* Stack the front and back faces into a single unified card */
+  .project-card-inner {
+    transform: none !important;
+    transform-style: flat !important;
+    flex-direction: column !important;
+    height: auto !important;
+    border: 1px solid rgba(63,191,107,0.25) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background: var(--panel) !important;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6) !important;
+    position: relative !important;
+  }
+  .project-card:hover .project-card-inner {
+    transform: none !important;
+  }
+  
+  /* OVERRIDE the hidden backface so both sides show */
+  .project-card-front, .project-card-back {
+    backface-visibility: visible !important;
+    position: relative !important;
+    width: 100% !important;
+  }
+
+  /* Image Area (Back side content) */
+  .project-card-back {
+    height: 220px !important;
+    transform: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    order: 1 !important; /* Put image on top */
+  }
+  .project-card-back img {
+    filter: brightness(0.85) saturate(1.1) !important; /* Make image pop */
+  }
+  
+  /* Text Area (Front side content) */
+  .project-card-front {
+    height: auto !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 32px 24px 24px 24px !important;
+    background: transparent !important;
+    order: 2 !important; /* Put text below image */
+  }
+
+  /* Cyberpunk Neon Divider */
+  .project-card-inner::after {
+    content: '';
+    position: absolute;
+    top: 220px; /* Right at the boundary of image and text */
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--trace), transparent);
+    box-shadow: 0 0 12px var(--trace);
+    z-index: 10;
+  }
+
+  /* Floating Action Button (GitHub) */
+  .project-card {
+    overflow: visible !important; /* Allow badge to float outside slightly */
+  }
+  
+  /* Override left/right specific badge positions and normalize them */
+  .timeline-item.left .github-link,
+  .timeline-item.right .github-link {
+    display: flex !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    
+    /* Position exactly on the neon divider */
+    top: 220px !important;
+    transform: translateY(-50%) !important; 
+    
+    /* Lock to right edge */
+    left: auto !important;
+    right: 24px !important;
+    
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    overflow: hidden !important; /* Forces cropping of the square image into a circle */
+    background: var(--panel) !important;
+    border: 2px solid var(--trace) !important;
+    box-shadow: 0 4px 16px rgba(63,191,107,0.6) !important;
+    z-index: 20 !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  
+  .timeline-item.left .github-link:active,
+  .timeline-item.right .github-link:active {
+    transform: translateY(-50%) scale(0.95) !important;
+    box-shadow: 0 2px 8px rgba(63,191,107,0.8) !important;
+  }
+
+  .github-link img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    filter: invert(1) !important; 
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+}
