@@ -653,7 +653,7 @@
     
     if (hint && progressPct > 0.05) hint.classList.add('hidden');
     else if (hint) hint.classList.remove('hidden');
-  });
+  })();
 })();
 </script>
 
@@ -1572,7 +1572,80 @@ shell.addEventListener('mouseleave', () => {
   if (activeId) collapse();
 });
 
-init();
+// ── Mobile Skills Tech Tree UI Generator ──
+function buildMobileSkills() {
+  const shell = document.querySelector('.graph-shell');
+  if (!shell) return;
+  
+  let mobileContainer = document.getElementById('mobile-skills-ui');
+  if (mobileContainer) mobileContainer.remove();
+  
+  mobileContainer = document.createElement('div');
+  mobileContainer.id = 'mobile-skills-ui';
+  
+  DOMAINS.forEach(domain => {
+    const card = document.createElement('div');
+    card.className = 'ms-card';
+    card.style.borderColor = domain.color;
+    card.style.boxShadow = `0 2px 16px ${domain.color}22`; // subtle glow based on domain color
+    
+    const header = document.createElement('div');
+    header.className = 'ms-header';
+    header.innerHTML = `<h3>${domain.lines.join(' ')}</h3><span class="ms-toggle">+</span>`;
+    
+    // Accordion click handler
+    header.onclick = () => {
+      const isOpen = card.classList.contains('open');
+      // Close all others
+      document.querySelectorAll('.ms-card').forEach(c => c.classList.remove('open'));
+      // Toggle current
+      if (!isOpen) card.classList.add('open');
+    };
+    
+    const body = document.createElement('div');
+    body.className = 'ms-body';
+    
+    domain.skills.forEach(skill => {
+      const chipContainer = document.createElement('div');
+      chipContainer.className = 'ms-skill-group';
+      
+      const chip = document.createElement('div');
+      chip.className = 'ms-chip';
+      // Iconify uses ?color params, Devicons don't need them. Just pass the URL directly.
+      let iconHtml = skill.icon ? `<img src="${skill.icon}" alt="${skill.label}">` : '';
+      chip.innerHTML = `${iconHtml}<span>${skill.label}</span>`;
+      chipContainer.appendChild(chip);
+      
+      if (skill.subSkills && skill.subSkills.length > 0) {
+        const subGroup = document.createElement('div');
+        subGroup.className = 'ms-sub-group';
+        skill.subSkills.forEach(sub => {
+          const subChip = document.createElement('div');
+          subChip.className = 'ms-sub-chip';
+          let subIconHtml = sub.icon ? `<img src="${sub.icon}" alt="${sub.label}">` : '';
+          subChip.innerHTML = `${subIconHtml}<span>${sub.label}</span>`;
+          subGroup.appendChild(subChip);
+        });
+        chipContainer.appendChild(subGroup);
+      }
+      body.appendChild(chipContainer);
+    });
+    
+    card.appendChild(header);
+    card.appendChild(body);
+    mobileContainer.appendChild(card);
+  });
+  
+  // Open the first card by default
+  const firstCard = mobileContainer.querySelector('.ms-card');
+  if (firstCard) firstCard.classList.add('open');
+  
+  shell.appendChild(mobileContainer);
+}
+
+buildMobileSkills();
+
+  init();
 })();
 </script>
 
@@ -1617,7 +1690,7 @@ init();
         a.classList.add('active');
       }
     });
-  });
+  })();
 })();
 </script>
 
@@ -1793,95 +1866,18 @@ init();
         return _origMin(...args);
       };
       
-  // Mobile Skills Tech Tree UI Generator
-  window.buildMobileSkills = function() {
-    var container = document.getElementById('kg');
-    if (!container) return;
-    var mobileHtml = '<div class="mobile-skills-accordion">';
-    DOMAINS.forEach(function(domain, dIdx) {
-      mobileHtml += '<div class="mobile-domain-group">';
-      mobileHtml += '  <h3 class="mobile-domain-title">' + domain.label + '</h3>';
-      mobileHtml += '  <div class="mobile-skill-chips">';
-      if (domain.skills) {
-        domain.skills.forEach(function(skill) {
-          mobileHtml += '    <div class="mobile-skill-chip">';
-          mobileHtml += '      <img src="' + skill.icon + '" alt="' + skill.label + '">';
-          mobileHtml += '      <span>' + skill.label + '</span>';
-          mobileHtml += '    </div>';
-          if (skill.subSkills) {
-            mobileHtml += '    <div class="mobile-subskill-group">';
-            skill.subSkills.forEach(function(sub) {
-              mobileHtml += '      <div class="mobile-subskill-chip">';
-              mobileHtml += '        <span class="mobile-subskill-branch">└</span>';
-              mobileHtml += '        <img src="' + sub.icon + '" alt="' + sub.label + '">';
-              mobileHtml += '        <span>' + sub.label + '</span>';
-              mobileHtml += '      </div>';
-            });
-            mobileHtml += '    </div>';
-          }
-        });
-      }
-      mobileHtml += '  </div></div>';
-    });
-    mobileHtml += '</div>';
-    container.innerHTML = mobileHtml;
-  };
-  if (window.innerWidth <= 768) {
-    buildMobileSkills();
-    return; // Skip D3 completely on mobile
-  }
+  
 
   try { init(); } catch(e) {}
       Math.min = _origMin;
     }
-  });
-
+  })();
 })();
 </script>
 
 
 
-<script id="hamburger-js">
-// Hamburger menu — mobile only, desktop completely unaffected
-(function() {
-  'use strict';
 
-  // Helper to close the menu
-  window.closeNavMenu = function() {
-    var links = document.getElementById('navLinks');
-    var btn   = document.getElementById('navHamburger');
-    if (links) links.classList.remove('open');
-    if (btn)   { btn.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
-  };
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var btn   = document.getElementById('navHamburger');
-    var links = document.getElementById('navLinks');
-    var navInner = document.querySelector('.nav-inner');
-    if (!btn || !links) return;
-
-    // Toggle menu on hamburger click
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      var isOpen = links.classList.toggle('open');
-      btn.classList.toggle('open', isOpen);
-      btn.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    // Close when clicking anywhere outside nav
-    document.addEventListener('click', function() {
-      window.closeNavMenu();
-    });
-
-    // Stop clicks inside nav-inner from propagating to document
-    if (navInner) {
-      navInner.addEventListener('click', function(e) {
-        e.stopPropagation();
-      });
-    }
-  });
-})();
-</script>
 
 
 <script id="hamburger-js">
@@ -1894,7 +1890,7 @@ init();
     if (links) links.classList.remove('open');
     if (btn)   { btn.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
   };
-  document.addEventListener('DOMContentLoaded', function() {
+  (function() {
     var btn   = document.getElementById('navHamburger');
     var links = document.getElementById('navLinks');
     var navInner = document.querySelector('.nav-inner');
@@ -1913,7 +1909,7 @@ init();
         e.stopPropagation();
       });
     }
-  });
+  })();
 })();
 </script>
 
@@ -1980,7 +1976,7 @@ init();
 
       observer.observe(card);
     });
-  });
+  })();
 })();
 </script>
 
