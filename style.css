@@ -1628,3 +1628,19 @@ body.mobile-mode #ach-wrapper {
 @media (max-width: 768px) {
   .project-hover-hint { display: none !important; }
 }
+
+/* Summary Highlights List */
+.summary-highlights {
+  margin-top: 16px;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+.summary-highlights li {
+  margin-bottom: 8px;
+}
+.summary-highlights strong {
+  color: var(--text);
+  font-weight: 600;
+}
