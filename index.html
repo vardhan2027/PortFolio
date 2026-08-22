@@ -33,7 +33,7 @@
 
   <div class="hero-content">
     <div class="hero-text">
-      <div class="eyebrow">Chennai, Tamil Nadu · Available for opportunities</div>
+      <div class="eyebrow">Chennai, Tamil Nadu &middot; Available for opportunities</div>
       <h1 class="name">HARSHA<br>VARDHAN <span class="r">R</span></h1>
   <div class="role">// <span id="typewriter"></span><span class="cursor" aria-hidden="true">|</span></div>
   <div class="contact-row">
@@ -684,7 +684,7 @@ const DOMAINS = [
         {label:'Arduino', icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg'},
         {label:'Espressif', icon:'images/skills/espressif_systems.png'}
       ]},
-      {label:'Firmware Dev', icon:'images/skills/firmwaredev.png'},
+      {label:'Firmware Dev', icon:'images/skills/firmwaredev.png', subSkills:[{label:'RTOS', icon:'https://api.iconify.design/mdi:timer-outline.svg?color=%23ffffff'}]},
       {label:'PCB Design', icon:'images/skills/pcb.png', subSkills:[
         {label:'EasyEDA', icon:'images/skills/easyeda.png'},
         {label:'Eagle', icon:'images/skills/eagle.png'}
@@ -1792,7 +1792,46 @@ init();
         if (args[0] === 270 && args.length === 2) return _origMin(300, args[1] * 0.48); // SR
         return _origMin(...args);
       };
-      try { init(); } catch(e) {}
+      
+  // Mobile Skills Tech Tree UI Generator
+  window.buildMobileSkills = function() {
+    var container = document.getElementById('kg');
+    if (!container) return;
+    var mobileHtml = '<div class="mobile-skills-accordion">';
+    DOMAINS.forEach(function(domain, dIdx) {
+      mobileHtml += '<div class="mobile-domain-group">';
+      mobileHtml += '  <h3 class="mobile-domain-title">' + domain.label + '</h3>';
+      mobileHtml += '  <div class="mobile-skill-chips">';
+      if (domain.skills) {
+        domain.skills.forEach(function(skill) {
+          mobileHtml += '    <div class="mobile-skill-chip">';
+          mobileHtml += '      <img src="' + skill.icon + '" alt="' + skill.label + '">';
+          mobileHtml += '      <span>' + skill.label + '</span>';
+          mobileHtml += '    </div>';
+          if (skill.subSkills) {
+            mobileHtml += '    <div class="mobile-subskill-group">';
+            skill.subSkills.forEach(function(sub) {
+              mobileHtml += '      <div class="mobile-subskill-chip">';
+              mobileHtml += '        <span class="mobile-subskill-branch">└</span>';
+              mobileHtml += '        <img src="' + sub.icon + '" alt="' + sub.label + '">';
+              mobileHtml += '        <span>' + sub.label + '</span>';
+              mobileHtml += '      </div>';
+            });
+            mobileHtml += '    </div>';
+          }
+        });
+      }
+      mobileHtml += '  </div></div>';
+    });
+    mobileHtml += '</div>';
+    container.innerHTML = mobileHtml;
+  };
+  if (window.innerWidth <= 768) {
+    buildMobileSkills();
+    return; // Skip D3 completely on mobile
+  }
+
+  try { init(); } catch(e) {}
       Math.min = _origMin;
     }
   });
@@ -1840,6 +1879,107 @@ init();
         e.stopPropagation();
       });
     }
+  });
+})();
+</script>
+
+
+<script id="hamburger-js">
+// Hamburger menu - mobile only, desktop completely unaffected
+(function() {
+  'use strict';
+  window.closeNavMenu = function() {
+    var links = document.getElementById('navLinks');
+    var btn   = document.getElementById('navHamburger');
+    if (links) links.classList.remove('open');
+    if (btn)   { btn.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  };
+  document.addEventListener('DOMContentLoaded', function() {
+    var btn   = document.getElementById('navHamburger');
+    var links = document.getElementById('navLinks');
+    var navInner = document.querySelector('.nav-inner');
+    if (!btn || !links) return;
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var isOpen = links.classList.toggle('open');
+      btn.classList.toggle('open', isOpen);
+      btn.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', function() {
+      window.closeNavMenu();
+    });
+    if (navInner) {
+      navInner.addEventListener('click', function(e) {
+        e.stopPropagation();
+      });
+    }
+  });
+})();
+</script>
+
+<script id="cert-tap-js">
+// Mobile Cert Card: Tap-to-flip, tap outside/same to close
+(function() {
+  'use strict';
+  if (window.innerWidth > 768) return;
+  var flippedCard = null;
+  function flipCard(card) {
+    if (flippedCard && flippedCard !== card) {
+      flippedCard.classList.remove('tapped');
+    }
+    card.classList.toggle('tapped');
+    flippedCard = card.classList.contains('tapped') ? card : null;
+  }
+  function attachTapListeners() {
+    document.querySelectorAll('.cert-card--flip').forEach(function(card) {
+      card.addEventListener('click', function(e) {
+        e.stopPropagation();
+        flipCard(card);
+      });
+    });
+    document.addEventListener('click', function() {
+      if (flippedCard) {
+        flippedCard.classList.remove('tapped');
+        flippedCard = null;
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachTapListeners);
+  } else {
+    attachTapListeners();
+  }
+})();
+</script>
+
+
+
+
+<script id="project-hint-js">
+// Desktop-only: hint appears when card scrolls into view
+(function() {
+  if (window.innerWidth <= 768) return;
+  document.addEventListener("DOMContentLoaded", function() {
+    if (window.innerWidth <= 768) return;
+    document.querySelectorAll(".project-card").forEach(function(card) {
+      var hint = document.createElement("div");
+      hint.className = "project-hover-hint";
+      hint.innerHTML = "<span class='hint-arrow'>&#9650;</span>"
+        + "<span>Hover to flip</span>";
+      card.parentNode.insertBefore(hint, card.nextSibling);
+
+      // Start animation only when card enters viewport
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            hint.classList.add("hint-visible");
+            observer.disconnect(); // fire only once
+          }
+        });
+      }, { threshold: 0.5 });
+
+      observer.observe(card);
+    });
   });
 })();
 </script>
